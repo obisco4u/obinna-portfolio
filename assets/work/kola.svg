@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title">
+  <title id="title">Kola Coffee packaging artwork</title>
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#F4EDDD" fill-opacity=".22"/>
+    </pattern>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F1E2"/>
+      <stop offset="1" stop-color="#E8DFC9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="#1D2CC8"/>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  <circle cx="1050" cy="150" r="260" fill="#16229E"/>
+  <circle cx="1050" cy="150" r="260" fill="none" stroke="#F4EDDD" stroke-opacity=".18"/>
+
+  <g fill="#F4EDDD" font-family="Space Grotesk, Arial, sans-serif" font-size="15" letter-spacing="3.5">
+    <text x="72" y="70">KOLA COFFEE CO.</text>
+    <text x="1128" y="70" text-anchor="end">PACKAGING / 02</text>
+  </g>
+  <path d="M72 96H1128" stroke="#F4EDDD" stroke-opacity=".3"/>
+
+  <ellipse cx="600" cy="780" rx="240" ry="34" fill="#101A82" opacity=".65"/>
+
+  <g>
+    <path d="M422 238h356l20 34v478c0 22-16 38-38 38H440c-22 0-38-16-38-38V272z" fill="url(#bag)"/>
+    <path d="M422 238h356l20 34H402z" fill="#D9CEB6"/>
+    <path d="M422 272h356" stroke="#16140F" stroke-width="3" stroke-dasharray="2 10"/>
+    <rect x="454" y="400" width="292" height="208" fill="#E7542A"/>
+    <g fill="#16140F" font-family="Space Grotesk, Arial, sans-serif" text-anchor="middle">
+      <text x="600" y="512" font-size="104" font-weight="700" letter-spacing="4">KOLA</text>
+      <text x="600" y="548" font-size="14" letter-spacing="4">SMALL BATCH COFFEE</text>
+      <text x="600" y="578" font-size="12" letter-spacing="2.5">ROASTED IN LAGOS · 250G</text>
+    </g>
+    <g fill="#16140F">
+      <circle cx="600" cy="330" r="30" fill="none" stroke="#16140F" stroke-width="3"/>
+      <path d="M590 330c0-12 20-12 20 0s-20 12-20 0" fill="#16140F"/>
+    </g>
+    <path d="M454 700h292" stroke="#16140F" stroke-opacity=".25"/>
+    <g fill="#16140F" font-family="Space Grotesk, Arial, sans-serif" font-size="11" letter-spacing="2.5">
+      <text x="466" y="728">MEDIUM ROAST</text>
+      <text x="734" y="728" text-anchor="end">WHOLE BEAN</text>
+    </g>
+    <path d="M422 238 402 272M778 238l20 34" stroke="#16140F" stroke-opacity=".18" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(160 420)" fill="#F4EDDD" font-family="Space Grotesk, Arial, sans-serif" font-size="14" letter-spacing="4">
+    <text x="0" y="0">SLOW ROASTED</text>
+    <text x="0" y="24">BOLD BY NATURE</text>
+  </g>
+
+  <g transform="translate(1040 430)" fill="#F4EDDD" font-family="Georgia, serif" font-size="64" font-style="italic">
+    <text x="0" y="0">kola</text>
+  </g>
+</svg>

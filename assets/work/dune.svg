@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title">
+  <title id="title">Dune Journal editorial artwork</title>
+  <defs>
+    <clipPath id="photo">
+      <rect x="70" y="128" width="548" height="676"/>
+    </clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EFDFC4"/>
+      <stop offset="1" stop-color="#E2C79D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="#F4EEE0"/>
+
+  <g fill="#16140F" font-family="Space Grotesk, Arial, sans-serif" font-size="14" letter-spacing="3.5">
+    <text x="70" y="72">DUNE JOURNAL</text>
+    <text x="1130" y="72" text-anchor="end">EDITORIAL / 04</text>
+  </g>
+  <path d="M70 96H1130" stroke="#16140F" stroke-opacity=".3"/>
+
+  <g clip-path="url(#photo)">
+    <rect x="70" y="128" width="548" height="676" fill="url(#sky)"/>
+    <circle cx="390" cy="330" r="118" fill="#C4623F"/>
+    <path d="M70 590c120-64 210-52 306 12s162 74 242 22v180H70z" fill="#C98A5B"/>
+    <path d="M70 672c110-56 212-38 304 16s170 56 244 6v110H70z" fill="#A8573A"/>
+    <path d="M70 604c126-42 218-26 318 30s148 62 230 28" fill="none" stroke="#F4EEE0" stroke-width="3" stroke-opacity=".5"/>
+    <path d="M70 742c122-44 224-28 322 20s146 44 226 14" fill="none" stroke="#F4EEE0" stroke-width="2" stroke-opacity=".35"/>
+    <rect x="70" y="128" width="548" height="676" fill="none" stroke="#16140F" stroke-opacity=".2"/>
+  </g>
+
+  <g fill="#16140F" font-family="Georgia, 'Times New Roman', serif" font-size="188" letter-spacing="-6">
+    <text x="690" y="320">DUNE</text>
+    <text x="690" y="492" font-style="italic" font-size="112">issue</text>
+  </g>
+  <text x="906" y="486" fill="#C4623F" font-family="Georgia, serif" font-size="180">04</text>
+
+  <path d="M690 540H1130" stroke="#16140F" stroke-opacity=".3"/>
+  <g fill="#16140F" font-family="Space Grotesk, Arial, sans-serif">
+    <text x="690" y="590" font-size="22" letter-spacing="1">A JOURNAL OF ART,</text>
+    <text x="690" y="622" font-size="22" letter-spacing="1">PLACE &amp; PEOPLE</text>
+    <text x="690" y="700" font-size="13" letter-spacing="2.5" fill-opacity=".6">THE SLOW EDITION — 2024</text>
+    <text x="690" y="756" font-size="13" letter-spacing="2.5" fill-opacity=".6">PRINTED IN LIMITED RUNS</text>
+  </g>
+
+  <g fill="#16140F" font-family="Space Grotesk, Arial, sans-serif" font-size="13" letter-spacing="2.5">
+    <text x="70" y="844">FEATURING: LAND, LIGHT &amp; THE PEOPLE BETWEEN</text>
+    <text x="1130" y="844" text-anchor="end">VOL. IV</text>
+  </g>
+</svg>
