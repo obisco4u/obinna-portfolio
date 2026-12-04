@@ -1,25 +1,34 @@
-# Obinna — Graphic Designer Portfolio
+# Ukoha Obinna — Graphic Designer Portfolio
 
-A personal branding site for **Obinna**, a graphic designer working across brand identity,
-packaging and campaigns since 2017. Built as a fast, dependency-free static site with a custom
-editorial design system, six illustrated project covers and an exportable résumé.
+A personal branding site for **Ukoha Obinna**, a graphic designer and design lead based in Port
+Harcourt, Nigeria. Obinna has been designing since 2017 and currently leads the design department at
+IBrand Africa, working across brand identity, campaigns, motion and product design.
+
+Built as a fast, dependency-free static site with a custom editorial design system, six illustrated
+concept projects and a two-page résumé.
 
 ![Portfolio preview](assets/og-image.png)
 
 ## Highlights
 
+- **Real experience, front and centre** — current role at IBrand Africa, measurable launch results
+  and a career timeline drawn from the résumé.
 - **Custom art direction** — warm paper palette, oversized Space Grotesk type, Instrument Serif
   accents and a hand-built poster composition.
 - **No build step, no dependencies** — plain HTML, CSS and JavaScript. Deploy anywhere.
-- **Six project case studies** — each card opens an accessible native `<dialog>` with role,
-  deliverables and tools.
+- **Six concept case studies** — each card opens an accessible native `<dialog>` with role,
+  deliverables and tools. Clearly labelled as self-initiated concept work.
 - **Self-hosted fonts** — Inter, Space Grotesk and Instrument Serif (no third-party requests).
-- **Résumé included** — responsive `cv.html` plus a one-page `assets/obinna-cv.pdf` export.
-- **Designed for conversion** — clear services, process, availability, contact form and social proof
-  without fake client logos.
+- **Résumé included** — responsive `cv.html` plus a two-page `assets/obinna-cv.pdf` export.
+- **Designed for conversion** — services, process, availability, direct contact details and a
+  contact form without fake client logos or invented testimonials.
 - **Accessible and fast** — semantic landmarks, skip link, keyboard support, reduced-motion support
   and Lighthouse scores of 100 for Accessibility, Best Practices and SEO.
-- **GitHub Pages ready** — deployment workflow included.
+- **GitHub Pages ready** — deployment workflow included and live.
+
+## Live site
+
+<https://obisco4u.github.io/obinna-portfolio/>
 
 ## Preview locally
 
@@ -51,36 +60,52 @@ obinna-portfolio/
 │  └─ main.js                 # Menu, reveals, project dialogs, copy, form
 ├─ assets/
 │  ├─ fonts/                  # Self-hosted WOFF2 files
-│  ├─ work/                   # Six original SVG project covers
+│  ├─ work/                   # Six original SVG concept covers
 │  ├─ favicon.svg
 │  ├─ og-image.png            # 1200 × 630 social preview
-│  └─ obinna-cv.pdf           # One-page PDF résumé
+│  └─ obinna-cv.pdf           # Two-page PDF résumé
 ├─ .github/workflows/deploy.yml
 ├─ .nojekyll
 └─ robots.txt
 ```
 
-## Before you publish — customise these
+## Contact details used
 
-The site is ready to launch, but a few details are placeholders. Search and replace as needed:
+| Detail | Value |
+| --- | --- |
+| Name | Ukoha Obinna |
+| Role | Graphic Designer & Design Lead |
+| Location | Port Harcourt, Nigeria |
+| Email | `obiscosys@gmail.com` |
+| Phone | `+234 806 918 4309`, `+234 809 343 8207` |
+| Current role | IBrand Africa (design lead since Feb 2026) |
+| Portfolio | <https://obisco4u.github.io/obinna-portfolio/> |
 
-| What | Where | Current value |
-| --- | --- | --- |
-| Email address | `index.html`, `cv.html`, `js/main.js`, structured data | `hello@obinna.design` |
-| Social profiles | `index.html` header/footer/contact, `cv.html` | Behance, Dribbble, Instagram, LinkedIn homepages |
-| Project details | `js/main.js` → `projects` object, plus card copy in `index.html` | Six concept projects |
-| Résumé content | `cv.html` | Capability-based CV |
-| SEO / social copy | `<head>` of `index.html` | Title, description, Open Graph |
-| Portrait | `.portrait-card` in `index.html` | Typographic placeholder card |
-| PDF résumé | `assets/obinna-cv.pdf` | Generated from `cv.html` |
+The site links to email, phone, `cv.html` and the PDF résumé. No social profiles were supplied, so
+placeholder Behance/Dribbble/Instagram/LinkedIn links were removed rather than pointing at empty
+homepages. Add real profile URLs to `.socials` in `index.html` and `.footer__nav` when they exist.
 
-### Add your photo
+## Keep these in sync
+
+If you change any of the following, update both the website and the résumé:
+
+1. **Résumé content** — `cv.html` is the source of truth. Update the timeline in `index.html`
+   (`.timeline`) and the experience copy in the About section to match.
+2. **Contact details** — search for `obiscosys@gmail.com`, `+2348069184309` and
+   `+2348093438207` across `index.html`, `cv.html`, `js/main.js` and the structured data block.
+3. **PDF résumé** — regenerate `assets/obinna-cv.pdf` after editing `cv.html` (see below).
+4. **Social preview** — regenerate `assets/og-image.png` if the positioning or contact details
+   change.
+
+## Customise further
+
+### Add a photo
 
 Replace the `.portrait-card` block inside `.about__visual` with an image, keeping the card frame:
 
 ```html
 <div class="portrait-card">
-  <img src="assets/portrait.jpg" alt="Obinna, graphic designer" width="800" height="1000" />
+  <img src="assets/portrait.jpg" alt="Ukoha Obinna, graphic designer" width="800" height="1000" />
 </div>
 ```
 
@@ -97,24 +122,37 @@ Then add this to `css/styles.css`:
 ### Replace the concept projects
 
 The six covers in `assets/work/` and their case-study copy are original concept work created for
-this template. Swap in real projects before actively promoting the site:
+this template. They are labelled as concepts in each dialog. Swap in real projects when you have
+permission to publish them:
 
 1. Add your images to `assets/work/`.
 2. Update the matching card in `index.html` (image, alt text, title, year, tags).
 3. Update the `projects` object in `js/main.js` with the real story, role, deliverables and tools.
-4. Remove the “Concept presentation…” note in the dialog once the work is yours.
+4. Remove or adjust the concept note in the dialog.
+5. Change the section kicker from “Selected concepts” to “Selected work” once the work is yours.
 
 ### Regenerate the PDF résumé
 
-`assets/obinna-cv.pdf` was exported from `cv.html` using the print stylesheet. Update `cv.html`,
-then in a Chromium browser choose **Print → Save as PDF** (A4, no headers/footers), or run:
+`assets/obinna-cv.pdf` was exported from `cv.html` using the print stylesheet. After editing
+`cv.html`, open it in a Chromium browser and choose **Print → Save as PDF** (A4, no headers/footers),
+or run:
 
 ```bash
 msedge --headless --no-pdf-header-footer \
   --print-to-pdf=assets/obinna-cv.pdf cv.html
 ```
 
-The download button on `cv.html` opens the browser print dialog.
+On Windows, the full path is usually:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
+  --headless=new --disable-gpu --no-pdf-header-footer `
+  --print-to-pdf="assets\obinna-cv.pdf" "cv.html"
+```
+
+The print layout is two A4 pages: page one covers profile, experience and education; page two covers
+selected projects, tools, skills, courses, awards and volunteering. The **Print** button in
+`cv.html` opens the browser print dialog.
 
 ### Regenerate the social image
 
@@ -123,18 +161,14 @@ image at that size and keep the same filename, or update the `og:image` / `twitt
 
 ## Deploy to GitHub Pages
 
-1. Create a repository and push this folder:
+The site is already published from the `main` branch with GitHub Actions:
 
-   ```bash
-   git remote add origin https://github.com/<your-username>/obinna-portfolio.git
-   git push -u origin main
-   ```
+1. Push changes to `main`.
+2. The workflow in `.github/workflows/deploy.yml` uploads the repository root and deploys it.
+3. In **Settings → Pages**, the source is set to **GitHub Actions**.
 
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Every push to `main` will publish the site via `.github/workflows/deploy.yml`.
-
-No build step is required. If you use a custom domain, add a `CNAME` file containing the domain
-and configure it under **Settings → Pages**.
+No build step is required. If you use a custom domain, add a `CNAME` file containing the domain and
+configure it under **Settings → Pages**.
 
 ## Design system
 
@@ -148,7 +182,7 @@ and configure it under **Settings → Pages**.
 | `--butter` | `#f2c452` | Badges, highlights |
 | `--sage` | `#c6cfb4` | Artwork |
 
-- **Display:** Space Grotesk (500/700)
+- **Display:** Space Grotesk (300/500/700)
 - **Text:** Inter (400–700)
 - **Accent:** Instrument Serif (italic)
 - Spacing, type sizes and layout use fluid `clamp()` values for smooth scaling.
@@ -170,5 +204,6 @@ and configure it under **Settings → Pages**.
 
 ## License
 
-The code is free to use and adapt for your own portfolio. The written content, project concepts and
-artwork are personal to Obinna — replace or credit them appropriately if you reuse the template.
+The source code is available under the MIT License (see `LICENSE`). The written content, project
+concepts and artwork are personal to Ukoha Obinna — replace or credit them appropriately if you
+reuse the template.

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const email = "hello@obinna.design";
+  const email = "obiscosys@gmail.com";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------------------------------------------------------------------

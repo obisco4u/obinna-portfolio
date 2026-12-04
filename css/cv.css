@@ -210,10 +210,15 @@ a {
 
 .cv-header h1 {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 10vw, 7.2rem);
+  font-size: clamp(2.9rem, 7.2vw, 4.8rem);
   font-weight: 700;
-  line-height: 0.76;
-  letter-spacing: -0.085em;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+}
+
+.cv-header h1 span {
+  font-weight: 300;
+  color: var(--ink-2);
 }
 
 .cv-role {
@@ -236,6 +241,14 @@ a {
 }
 
 .cv-contact > a {
+  color: var(--ink-2);
+}
+
+.cv-contact > a:hover {
+  color: var(--orange-deep);
+}
+
+.cv-contact > a:first-child {
   padding-bottom: 0.1rem;
   border-bottom: 1px solid var(--ink);
   font-family: var(--font-display);
@@ -244,9 +257,15 @@ a {
   color: var(--ink);
 }
 
-.cv-contact > a:hover {
+.cv-contact > a:first-child:hover {
   color: var(--orange-deep);
   border-color: var(--orange);
+}
+
+.cv-portfolio {
+  max-width: 100%;
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
 }
 
 .cv-status {
@@ -331,6 +350,70 @@ a {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+.cv-job__org {
+  margin: 0.12rem 0 0.38rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cv-job__org strong {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.cv-edu + .cv-edu {
+  margin-top: 0.75rem;
+}
+
+.cv-skillgroup + .cv-skillgroup {
+  margin-top: 0.52rem;
+}
+
+.cv-skillgroup h3 {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cv-skillgroup p {
+  margin-top: 0.06rem;
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.cv-plain li {
+  padding: 0.28rem 0 0.28rem 0.6rem;
+  border-left: 2px solid var(--line);
+  font-size: 0.69rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cv-plain li + li {
+  margin-top: 0.28rem;
+}
+
+.cv-plain strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cv-interests {
+  font-size: 0.71rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.cv-references {
+  display: none;
 }
 
 .cv-job ul {
@@ -566,7 +649,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Print — export to a clean one-page A4 PDF
+   Print — export to a clean, print-ready A4 PDF
    -------------------------------------------------------------------------- */
 
 @media print {
@@ -605,112 +688,150 @@ a {
   }
 
   .cv-header h1 {
-    font-size: 36pt;
+    font-size: 31pt;
   }
 
   .cv-role {
-    margin-top: 2.5mm;
-    font-size: 12pt;
+    margin-top: 2.2mm;
+    font-size: 11pt;
   }
 
   .cv-eyebrow {
-    margin-bottom: 1.5mm;
+    margin-bottom: 1.2mm;
     font-size: 6pt;
   }
 
   .cv-contact {
-    font-size: 7.5pt;
+    gap: 0.6mm;
+    font-size: 7pt;
   }
 
-  .cv-contact > a {
-    font-size: 9pt;
+  .cv-contact > a:first-child {
+    font-size: 8.5pt;
+  }
+
+  .cv-portfolio {
+    font-size: 6.5pt;
   }
 
   .cv-body {
-    gap: 8mm;
-    padding-top: 5mm;
+    display: block;
+    columns: 2;
+    column-gap: 9mm;
+    column-fill: auto;
+    padding-top: 4.5mm;
+  }
+
+  .cv-main,
+  .cv-side {
+    display: contents;
   }
 
   .cv-section {
-    margin-bottom: 4.5mm;
+    margin-bottom: 4mm;
     break-inside: avoid;
   }
 
   .cv-section h2 {
-    margin-bottom: 2.5mm;
-    font-size: 6pt;
+    margin-bottom: 2mm;
+    font-size: 5.8pt;
   }
 
   .cv-section > p {
-    font-size: 8.6pt;
-    line-height: 1.55;
+    font-size: 8.5pt;
+    line-height: 1.5;
+  }
+
+  .cv-job,
+  .cv-edu {
+    break-inside: avoid;
+  }
+
+  .cv-section--new-page {
+    break-before: page;
   }
 
   .cv-job + .cv-job {
-    margin-top: 3.5mm;
+    margin-top: 3.2mm;
   }
 
   .cv-job__head h3 {
-    font-size: 9.2pt;
+    font-size: 8.6pt;
   }
 
   .cv-job__head span {
-    font-size: 6.5pt;
+    font-size: 6.2pt;
+  }
+
+  .cv-job__org {
+    margin: 0.5mm 0 1.2mm;
+    font-size: 7pt;
   }
 
   .cv-job li {
     font-size: 8.2pt;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
-  .cv-projects h3 {
-    font-size: 8pt;
-  }
-
-  .cv-projects p {
-    font-size: 6.8pt;
+  .cv-edu + .cv-edu {
+    margin-top: 2.5mm;
   }
 
   .cv-side {
-    padding-left: 6mm;
+    padding: 0;
   }
 
   .cv-tools li {
     font-size: 7.8pt;
-    padding: 1mm 0;
+    padding: 0.4mm 0;
   }
 
   .cv-tool {
-    width: 6.5mm;
-    height: 6.5mm;
-    font-size: 6.5pt;
+    width: 5.5mm;
+    height: 5.5mm;
+    font-size: 5.8pt;
   }
 
-  .cv-list li {
-    font-size: 7.2pt;
-    padding: 0.7mm 0;
+  .cv-skillgroup + .cv-skillgroup {
+    margin-top: 1.5mm;
   }
 
-  .cv-details li {
+  .cv-skillgroup h3 {
+    font-size: 7pt;
+  }
+
+  .cv-skillgroup p {
     font-size: 7.4pt;
-    padding: 1.3mm 0;
+    line-height: 1.42;
   }
 
-  .cv-details span {
-    font-size: 5.5pt;
+  .cv-plain li {
+    padding: 0.5mm 0 0.5mm 1.6mm;
+    font-size: 7.2pt;
+    line-height: 1.4;
   }
 
-  .cv-stamp {
-    display: none;
+  .cv-plain li + li {
+    margin-top: 0.8mm;
   }
 
-  .cv-details-block {
-    display: none;
+  .cv-plain strong {
+    font-size: 6.9pt;
+  }
+
+  .cv-interests {
+    font-size: 7.4pt;
+    line-height: 1.45;
+  }
+
+  .cv-references {
+    display: block;
+    margin-top: 2mm;
+    font-size: 6.8pt;
+    color: var(--muted);
   }
 
   .cv-footer {
-    margin-top: 4mm;
-    padding-top: 2.5mm;
-    font-size: 6.5pt;
+    display: none;
   }
 }
