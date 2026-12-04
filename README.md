@@ -4,8 +4,8 @@ A personal branding site for **Ukoha Obinna**, a graphic designer and design lea
 Harcourt, Nigeria. Obinna has been designing since 2017 and currently leads the design department at
 IBrand Africa, working across brand identity, campaigns, motion and product design.
 
-Built as a fast, dependency-free static site with a custom editorial design system, six illustrated
-concept projects and a two-page résumé.
+Built as a fast, dependency-free static site with a custom editorial design system, seven real
+Dribbble projects and a two-page résumé.
 
 ![Portfolio preview](assets/og-image.png)
 
@@ -16,8 +16,10 @@ concept projects and a two-page résumé.
 - **Custom art direction** — warm paper palette, oversized Space Grotesk type, Instrument Serif
   accents and a hand-built poster composition.
 - **No build step, no dependencies** — plain HTML, CSS and JavaScript. Deploy anywhere.
-- **Six concept case studies** — each card opens an accessible native `<dialog>` with role,
-  deliverables and tools. Clearly labelled as self-initiated concept work.
+- **Seven real projects** — NotJustEvent, Fly Birdie, REI Opt Outside, Pay with Tether, Truzact,
+  Coders Triangle and SkiipeApp, each linking back to its original Dribbble shot. Every card opens
+  an accessible native `<dialog>` with role, deliverables, tools, a gallery and project video where
+  available.
 - **Self-hosted fonts** — Inter, Space Grotesk and Instrument Serif (no third-party requests).
 - **Résumé included** — responsive `cv.html` plus a two-page `assets/obinna-cv.pdf` export.
 - **Designed for conversion** — services, process, availability, direct contact details and a
@@ -60,7 +62,7 @@ obinna-portfolio/
 │  └─ main.js                 # Menu, reveals, project dialogs, copy, form
 ├─ assets/
 │  ├─ fonts/                  # Self-hosted WOFF2 files
-│  ├─ work/                   # Six original SVG concept covers
+│  ├─ work/                   # Project covers, galleries, videos and posters
 │  ├─ favicon.svg
 │  ├─ og-image.png            # 1200 × 630 social preview
 │  └─ obinna-cv.pdf           # Two-page PDF résumé
@@ -119,17 +121,18 @@ Then add this to `css/styles.css`:
 }
 ```
 
-### Replace the concept projects
+### Update the project work
 
-The six covers in `assets/work/` and their case-study copy are original concept work created for
-this template. They are labelled as concepts in each dialog. Swap in real projects when you have
-permission to publish them:
+The seven cards in `index.html` and the `projects` object in `js/main.js` mirror the live Dribbble
+portfolio. Each project folder in `assets/work/` contains a `cover.webp`, numbered gallery images and,
+where the shot includes one, `video.mp4` plus `video-poster.webp`.
 
-1. Add your images to `assets/work/`.
-2. Update the matching card in `index.html` (image, alt text, title, year, tags).
-3. Update the `projects` object in `js/main.js` with the real story, role, deliverables and tools.
-4. Remove or adjust the concept note in the dialog.
-5. Change the section kicker from “Selected concepts” to “Selected work” once the work is yours.
+1. Add the new images and video to `assets/work/<project>/`.
+2. Update the matching card in `index.html` (cover, alt text, title, year, tag).
+3. Update the `projects` object in `js/main.js` with the summary, role, deliverables, tools, media
+   list and Dribbble URL.
+4. Keep covers at a 4:3 crop where possible and videos short, silent and web-sized so the page stays
+   fast. Media is loaded on demand inside the dialog.
 
 ### Regenerate the PDF résumé
 
@@ -200,10 +203,12 @@ configure it under **Settings → Pages**.
 - Typefaces: [Inter](https://rsms.me/inter/), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
   and [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), all licensed under the
   SIL Open Font License.
-- All layout, illustrations and SVG covers created for this project.
+- All layout, illustrations and project media created by Ukoha Obinna. Project images and videos are
+  sourced from his [Dribbble portfolio](https://dribbble.com/obisco4u) and each dialog links back to
+  the original shot.
 
 ## License
 
 The source code is available under the MIT License (see `LICENSE`). The written content, project
-concepts and artwork are personal to Ukoha Obinna — replace or credit them appropriately if you
-reuse the template.
+work and artwork are personal to Ukoha Obinna — replace or credit them appropriately if you reuse
+the template.

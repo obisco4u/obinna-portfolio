@@ -1165,6 +1165,95 @@ textarea {
   color: var(--muted);
 }
 
+.work-card--more {
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-card--more:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.work-card__media--more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem);
+  background: var(--ink);
+  color: var(--cream);
+  text-align: left;
+}
+
+.work-card__more-kicker {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.work-card__more-word {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.work-card__more-word span {
+  color: var(--orange);
+}
+
+.work-card__more-text {
+  max-width: 26ch;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(244, 238, 223, 0.68);
+}
+
+.work-card__media--more .work-card__arrow {
+  border-color: rgba(244, 238, 223, 0.42);
+  background: transparent;
+  color: var(--cream);
+}
+
+.work-card__media--more:hover .work-card__more-word,
+.work-card__media--more:focus-visible .work-card__more-word {
+  transform: translateY(-4px);
+}
+
+.work-card__media--more:hover .work-card__arrow,
+.work-card__media--more:focus-visible .work-card__arrow {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.work-card__more-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.work-card__more-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.work-card__more-sub {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .work-foot {
   display: flex;
   align-items: center;
@@ -2253,16 +2342,88 @@ textarea {
 }
 
 .project-dialog__media {
-  aspect-ratio: 16 / 8.5;
-  overflow: hidden;
   border-bottom: 1px solid var(--ink);
   background: var(--ink);
 }
 
-.project-dialog__media img {
+.project-dialog__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: 62vh;
+  overflow: hidden;
+  background: #12110e;
+}
+
+.project-dialog__stage img,
+.project-dialog__stage video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-dialog__stage video {
+  background: #000;
+}
+
+.project-dialog__stage [hidden] {
+  display: none;
+}
+
+.project-dialog__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  overflow-x: auto;
+  background: var(--bone);
+  scrollbar-width: thin;
+}
+
+.project-dialog__thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 82px;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.project-dialog__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.project-dialog__thumb:hover {
+  transform: translateY(-2px);
+}
+
+.project-dialog__thumb[aria-pressed="true"] {
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+
+.project-dialog__thumb--video::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid var(--cream);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
+  transform: translate(-40%, -50%);
 }
 
 .project-dialog__body {
@@ -2337,6 +2498,17 @@ textarea {
   font-size: 0.67rem;
   line-height: 1.55;
   color: var(--muted);
+}
+
+.project-dialog__note a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s var(--ease);
+}
+
+.project-dialog__note a:hover {
+  color: var(--orange-deep);
 }
 
 .project-dialog__body .btn {
@@ -2724,8 +2896,17 @@ textarea {
     gap: 1.2rem;
   }
 
-  .project-dialog__media {
-    aspect-ratio: 16 / 10;
+  .project-dialog__stage {
+    aspect-ratio: 4 / 3;
+    max-height: 52vh;
+  }
+
+  .project-dialog__thumbs {
+    padding: 0.55rem;
+  }
+
+  .project-dialog__thumb {
+    width: 64px;
   }
 
   .project-dialog__close {

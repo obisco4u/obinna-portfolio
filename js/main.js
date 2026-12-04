@@ -185,76 +185,169 @@
      Project dialog
      --------------------------------------------------------------------- */
   const projects = {
-    aso: {
-      title: "Aso Atelier",
-      eyebrow: "Brand identity · 2025",
+    notjustevent: {
+      title: "NotJustEvent",
+      eyebrow: "Marketing & product design · 2025",
       summary:
-        "A contemporary fashion label rooted in texture and craft needed an identity that could feel quiet next to the garments, yet bold enough to hold a lookbook cover, a woven label or a phone screen. I built a system around a confident wordmark, a warm neutral palette and one unmistakable orange accent.",
-      role: "Identity design, art direction & brand guidelines",
-      deliverables: ["Logo suite", "Colour & type system", "Brand guidelines", "Social templates"],
-      tools: "Illustrator · Photoshop · Figma",
-      image: "assets/work/aso.svg",
-      alt: "Aso Atelier identity: bold black and orange circles with oversized serif type",
+        "NotJustEvent is a SaaS platform that connects event organisers with trusted vendors. As the graphic designer behind its marketing, I created social flyers, reels, blog covers and email templates — and designed the landing page and mobile app experience. The work supported a launch that welcomed over a thousand vendors and organisers.",
+      role: "Graphic design, motion and product design",
+      deliverables: ["Social flyers & reels", "Blog covers", "Email templates", "Landing page & app UI"],
+      tools: "Photoshop · Illustrator · After Effects · Figma",
+      cover: "assets/work/notjustevent/cover.webp",
+      alt: "NotJustEvent social media flyers and marketing designs",
+      dribbble: "https://dribbble.com/shots/26306812-NotJustEvent-Marketing-Designs",
+      media: [
+        { type: "image", src: "assets/work/notjustevent/cover.webp", alt: "NotJustEvent marketing overview" },
+        { type: "image", src: "assets/work/notjustevent/1.webp", alt: "NotJustEvent Instagram flyer design" },
+        { type: "image", src: "assets/work/notjustevent/2.webp", alt: "NotJustEvent social media campaign graphic" },
+        { type: "image", src: "assets/work/notjustevent/3.webp", alt: "NotJustEvent blog cover design" },
+        {
+          type: "video",
+          src: "assets/work/notjustevent/video.mp4",
+          poster: "assets/work/notjustevent/video-poster.webp",
+          alt: "NotJustEvent social media video",
+        },
+      ],
     },
-    kola: {
-      title: "Kola Coffee",
-      eyebrow: "Packaging · 2025",
+    "fly-birdie": {
+      title: "Fly Birdie",
+      eyebrow: "Campaign flyers · 2024",
       summary:
-        "A small-batch coffee roaster needed packaging that could stand out in a crowded independent aisle without shouting. The result is a tactile, shelf-ready system built around a confident orange label, a warm cream pouch and a wordmark that reads from three metres away.",
-      role: "Packaging design & art direction",
-      deliverables: ["Pouch & label system", "Range variants", "Print-ready artwork", "Retail mockups"],
-      tools: "Illustrator · Photoshop",
-      image: "assets/work/kola.svg",
-      alt: "Kola Coffee packaging: cream coffee pouch with an orange label on cobalt blue",
-    },
-    pulse: {
-      title: "Pulse Festival",
-      eyebrow: "Campaign · 2024",
-      summary:
-        "A three-day music festival needed a campaign with the energy of a headline set. Concentric rings, hard type and a fluorescent palette gave the team one flexible visual language that could stretch from billboards and posters to wristbands and social cut-downs.",
-      role: "Campaign concept, art direction & layout",
-      deliverables: ["Key visual", "Poster series", "Social kit", "Merchandise graphics"],
-      tools: "Illustrator · Photoshop · Figma",
-      image: "assets/work/pulse.svg",
-      alt: "Pulse Festival poster: concentric rings and bold black type on orange",
-    },
-    dune: {
-      title: "Dune Journal",
-      eyebrow: "Editorial · 2024",
-      summary:
-        "An independent culture journal wanted its fourth issue to feel collectible. A restrained grid, dramatic photography and a masthead with real presence turned the cover into an object people want to keep on the shelf — not just scroll past.",
-      role: "Editorial design & art direction",
-      deliverables: ["Cover design", "Spread system", "Typographic hierarchy", "Print specification"],
+        "Fly Birdie is a Web 3 game with a playful, high-energy world. This flyer series translates that energy into bold typography, character-led visuals and a flexible campaign frame that holds up across social posts and promo screens.",
+      role: "Campaign design & art direction",
+      deliverables: ["Flyer series", "Social campaign visuals", "Promo graphics"],
       tools: "Photoshop · Illustrator",
-      image: "assets/work/dune.svg",
-      alt: "Dune Journal cover with a desert photograph and oversized serif masthead",
+      cover: "assets/work/fly-birdie/cover.webp",
+      alt: "Fly Birdie Web 3 game flyer designs in a bold campaign style",
+      dribbble: "https://dribbble.com/shots/24971966-Fly-Birdie-Web-3-Game-Flyer-Designs",
+      media: [
+        { type: "image", src: "assets/work/fly-birdie/cover.webp", alt: "Fly Birdie campaign flyer design" },
+        { type: "image", src: "assets/work/fly-birdie/1.webp", alt: "Fly Birdie game flyer design" },
+        { type: "image", src: "assets/work/fly-birdie/2.webp", alt: "Fly Birdie social media flyer" },
+        { type: "image", src: "assets/work/fly-birdie/3.webp", alt: "Fly Birdie promotional graphic" },
+      ],
     },
-    mila: {
-      title: "Mila Skin",
-      eyebrow: "Identity & packaging · 2023",
+    "rei-opt-outside": {
+      title: "REI Opt Outside",
+      eyebrow: "Social campaign · 2023",
       summary:
-        "Mila Skin needed an identity that felt calm, considered and genuinely modern. Soft packaging shapes, a warm sage and terracotta palette and a serif wordmark created a brand that feels as good on a bathroom shelf as it does in a feed.",
-      role: "Identity & packaging design",
-      deliverables: ["Wordmark & monogram", "Packaging system", "Label artwork", "Brand sheet"],
-      tools: "Illustrator · Photoshop · Figma",
-      image: "assets/work/mila.svg",
-      alt: "Mila Skin bottles in cream and sage with a terracotta sun",
+        "A set of ad mockups exploring REI's Opt Outside campaign across social and outdoor placements. Expansive outdoor imagery and clear, confident typography keep the message immediate in a feed or on the street.",
+      role: "Campaign design & mockup art direction",
+      deliverables: ["Social ad mockups", "Out-of-home placements", "Campaign visuals"],
+      tools: "Photoshop · Illustrator",
+      cover: "assets/work/rei-opt-outside/cover.webp",
+      alt: "REI Opt Outside social media ad mockups with outdoor imagery",
+      dribbble:
+        "https://dribbble.com/shots/23590137-Ad-Mockups-for-REI-Opt-Outside-Social-Media-Marketing-Campaign",
+      media: [
+        { type: "image", src: "assets/work/rei-opt-outside/cover.webp", alt: "REI Opt Outside campaign ad mockup" },
+        { type: "image", src: "assets/work/rei-opt-outside/1.webp", alt: "REI Opt Outside social media ad" },
+        { type: "image", src: "assets/work/rei-opt-outside/2.webp", alt: "REI Opt Outside outdoor placement" },
+        { type: "image", src: "assets/work/rei-opt-outside/3.webp", alt: "REI Opt Outside campaign graphic" },
+      ],
     },
-    orbit: {
-      title: "Orbit",
-      eyebrow: "Digital campaign · 2023",
+    "pay-with-tether": {
+      title: "Pay with Tether",
+      eyebrow: "Campaign & motion · 2023",
       summary:
-        "A fintech app launch needed thumb-stopping creative for paid social and the app stores. I built a high-contrast campaign system that balanced product screens with a playful, human tone — and kept every format recognisably Orbit.",
-      role: "Campaign design & digital art direction",
-      deliverables: ["Key visuals", "Social ad set", "App store screens", "Motion-ready assets"],
-      tools: "Figma · Photoshop · Illustrator",
-      image: "assets/work/orbit.svg",
-      alt: "Orbit fintech campaign artwork with a dark app screen on a yellow background",
+        "A multi-touch campaign for Pay with Tether. I designed the social flyers, built the campaign video and shaped the landing page — keeping one clear visual language across every touchpoint.",
+      role: "Campaign design, motion & landing page",
+      deliverables: ["Social flyers", "Campaign video", "Landing page"],
+      tools: "Photoshop · Illustrator · After Effects · Figma",
+      cover: "assets/work/pay-with-tether/cover.webp",
+      alt: "Pay with Tether campaign flyers and green brand visuals",
+      dribbble: "https://dribbble.com/shots/21704770-Pay-with-Tether-Marketing-Campaign",
+      media: [
+        { type: "image", src: "assets/work/pay-with-tether/cover.webp", alt: "Pay with Tether campaign overview" },
+        { type: "image", src: "assets/work/pay-with-tether/1.webp", alt: "Pay with Tether social media flyer" },
+        { type: "image", src: "assets/work/pay-with-tether/2.webp", alt: "Pay with Tether campaign graphic" },
+        { type: "image", src: "assets/work/pay-with-tether/3.webp", alt: "Pay with Tether landing page visual" },
+        {
+          type: "video",
+          src: "assets/work/pay-with-tether/video.mp4",
+          poster: "assets/work/pay-with-tether/video-poster.webp",
+          alt: "Pay with Tether campaign video",
+        },
+      ],
+    },
+    truzact: {
+      title: "Truzact",
+      eyebrow: "Product marketing · 2023",
+      summary:
+        "Truzact is a crypto savings and investment app. Working with the founders and marketing team, I created a friendly fintech visual language — blue, human and approachable — and produced the product videos and social flyers used to promote new features.",
+      role: "Visual design, motion & campaign assets",
+      deliverables: ["Product videos", "Social flyers", "Feature update graphics"],
+      tools: "Photoshop · Illustrator · After Effects",
+      cover: "assets/work/truzact/cover.webp",
+      alt: "Truzact crypto app product promotion designs in blue",
+      dribbble: "https://dribbble.com/shots/21258628-Truzact-Product-Promotion-Designs",
+      media: [
+        { type: "image", src: "assets/work/truzact/cover.webp", alt: "Truzact product promotion overview" },
+        { type: "image", src: "assets/work/truzact/1.webp", alt: "Truzact social media flyer" },
+        { type: "image", src: "assets/work/truzact/2.webp", alt: "Truzact feature update graphic" },
+        { type: "image", src: "assets/work/truzact/3.webp", alt: "Truzact app promotion visual" },
+        {
+          type: "video",
+          src: "assets/work/truzact/video.mp4",
+          poster: "assets/work/truzact/video-poster.webp",
+          alt: "Truzact product promotion video",
+        },
+      ],
+    },
+    "coders-triangle": {
+      title: "Coders Triangle",
+      eyebrow: "Rebranding · 2023",
+      summary:
+        "A full rebrand for Coders Triangle. I interviewed the founders to understand the brand's goals, audience and the emotions the logo should evoke, then moved from notes and sketches to a final identity the team loved. The system rolled out across social banners and motion.",
+      role: "Brand strategy, identity design & rollout",
+      deliverables: ["Logo redesign", "Brand system", "Social banners", "Logo animation"],
+      tools: "Illustrator · Photoshop · After Effects",
+      cover: "assets/work/coders-triangle/cover.webp",
+      alt: "Coders Triangle rebrand logo and social media assets",
+      dribbble: "https://dribbble.com/shots/21258523-Coders-Triangle-Re-Branding",
+      media: [
+        { type: "image", src: "assets/work/coders-triangle/cover.webp", alt: "Coders Triangle rebrand overview" },
+        { type: "image", src: "assets/work/coders-triangle/1.webp", alt: "Coders Triangle logo design" },
+        { type: "image", src: "assets/work/coders-triangle/2.webp", alt: "Coders Triangle brand application" },
+        { type: "image", src: "assets/work/coders-triangle/3.webp", alt: "Coders Triangle social media banner" },
+        {
+          type: "video",
+          src: "assets/work/coders-triangle/video.mp4",
+          poster: "assets/work/coders-triangle/video-poster.webp",
+          alt: "Coders Triangle logo animation",
+        },
+      ],
+    },
+    skiipeapp: {
+      title: "SkiipeApp",
+      eyebrow: "App launch · 2023",
+      summary:
+        "Skiipe is a social e-commerce app connecting people with merchants nearby. I worked with the founders to translate their vision into launch visuals for the App Store and Google Play, plus a product video, logo animation and Instagram carousels that helped explain the app to new users.",
+      role: "Visual design, motion & launch campaign",
+      deliverables: ["App store banners", "Product video", "Logo animation", "Social carousels"],
+      tools: "Photoshop · Illustrator · After Effects · Figma",
+      cover: "assets/work/skiipeapp/cover.webp",
+      alt: "SkiipeApp app store banners and social launch designs",
+      dribbble: "https://dribbble.com/shots/21256158-SkiipeApp-Graphic-Designs",
+      media: [
+        { type: "image", src: "assets/work/skiipeapp/cover.webp", alt: "SkiipeApp launch campaign overview" },
+        { type: "image", src: "assets/work/skiipeapp/1.webp", alt: "SkiipeApp app store banner" },
+        { type: "image", src: "assets/work/skiipeapp/2.webp", alt: "SkiipeApp social media carousel" },
+        { type: "image", src: "assets/work/skiipeapp/3.webp", alt: "SkiipeApp promotional graphic" },
+        {
+          type: "video",
+          src: "assets/work/skiipeapp/video.mp4",
+          poster: "assets/work/skiipeapp/video-poster.webp",
+          alt: "SkiipeApp launch video",
+        },
+      ],
     },
   };
 
   const dialog = document.getElementById("project-dialog");
   const dialogImage = document.getElementById("project-dialog-image");
+  const dialogVideo = document.getElementById("project-dialog-video");
+  const dialogThumbs = document.getElementById("project-dialog-thumbs");
   const dialogEyebrow = document.getElementById("project-dialog-eyebrow");
   const dialogTitle = document.getElementById("project-dialog-title");
   const dialogSummary = document.getElementById("project-dialog-summary");
@@ -263,20 +356,94 @@
   const dialogTools = document.getElementById("project-dialog-tools");
   const dialogClose = document.querySelector(".project-dialog__close");
   const dialogCta = document.getElementById("project-dialog-cta");
-  let lastFocused = null;
+  const dialogLink = document.getElementById("project-dialog-link");
+
+  function stopDialogVideo() {
+    if (!dialogVideo) return;
+    dialogVideo.pause();
+    dialogVideo.hidden = true;
+    dialogVideo.removeAttribute("src");
+    dialogVideo.removeAttribute("poster");
+    dialogVideo.load();
+  }
+
+  function showMedia(item, autoplay) {
+    if (!item) return;
+
+    if (item.type === "video") {
+      if (dialogImage) dialogImage.hidden = true;
+      if (!dialogVideo) return;
+
+      dialogVideo.hidden = false;
+      if (dialogVideo.getAttribute("src") !== item.src) {
+        dialogVideo.src = item.src;
+        dialogVideo.poster = item.poster || "";
+        dialogVideo.load();
+      }
+      dialogVideo.setAttribute("aria-label", item.alt || "Project video");
+
+      if (autoplay && !reduceMotion.matches) {
+        const play = dialogVideo.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+      return;
+    }
+
+    if (dialogVideo) {
+      dialogVideo.pause();
+      dialogVideo.hidden = true;
+    }
+    if (dialogImage) {
+      dialogImage.hidden = false;
+      dialogImage.src = item.src;
+      dialogImage.alt = item.alt || "";
+    }
+  }
+
+  function buildThumbs(project) {
+    if (!dialogThumbs) return;
+    dialogThumbs.replaceChildren();
+
+    project.media.forEach(function (item, index) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "project-dialog__thumb";
+      if (item.type === "video") button.classList.add("project-dialog__thumb--video");
+      button.setAttribute(
+        "aria-label",
+        (item.type === "video" ? "Play " : "View ") + (item.alt || "project media")
+      );
+      button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+
+      const thumb = document.createElement("img");
+      thumb.src = item.type === "video" ? item.poster : item.src;
+      thumb.alt = "";
+      thumb.decoding = "async";
+      button.appendChild(thumb);
+
+      button.addEventListener("click", function () {
+        Array.prototype.forEach.call(dialogThumbs.children, function (thumbButton) {
+          thumbButton.setAttribute("aria-pressed", "false");
+        });
+        button.setAttribute("aria-pressed", "true");
+        showMedia(item, item.type === "video");
+      });
+
+      dialogThumbs.appendChild(button);
+    });
+  }
 
   function openProject(key) {
     const project = projects[key];
     if (!project || !dialog) return;
 
-    lastFocused = document.activeElement;
-    dialogImage.src = project.image;
-    dialogImage.alt = project.alt;
     dialogEyebrow.textContent = project.eyebrow;
     dialogTitle.textContent = project.title;
     dialogSummary.textContent = project.summary;
     dialogRole.textContent = project.role;
     dialogTools.textContent = project.tools;
+
+    if (dialogLink) dialogLink.href = project.dribbble;
 
     dialogDeliverables.replaceChildren();
     project.deliverables.forEach(function (item) {
@@ -284,6 +451,10 @@
       li.textContent = item;
       dialogDeliverables.appendChild(li);
     });
+
+    stopDialogVideo();
+    buildThumbs(project);
+    showMedia(project.media[0], false);
 
     dialog.showModal();
     document.body.classList.add("dialog-open");
@@ -315,6 +486,7 @@
   if (dialog) {
     dialog.addEventListener("close", function () {
       document.body.classList.remove("dialog-open");
+      stopDialogVideo();
     });
 
     dialog.addEventListener("click", function (event) {
