@@ -5,6 +5,8 @@
 (function () {
   "use strict";
 
+  document.documentElement.dataset.enhanced = "true";
+
   const email = "obiscosys@gmail.com";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -67,7 +69,10 @@
     });
 
     navLinks.forEach(function (link) {
-      link.classList.toggle("is-active", link.dataset.nav === current);
+      const isActive = link.dataset.nav === current;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 
@@ -79,23 +84,43 @@
   const menuClose = document.querySelector(".menu-close");
   const menuLinks = menu ? Array.from(menu.querySelectorAll("a")) : [];
   const menuNavLinks = menu ? Array.from(menu.querySelectorAll(".mobile-menu__nav a")) : [];
+  const menuInertTargets = [
+    document.querySelector(".site-header"),
+    document.getElementById("main"),
+    document.querySelector(".site-footer"),
+    document.querySelector(".skip-link"),
+  ].filter(Boolean);
+  let menuFocusTimer = null;
 
   function openMenu() {
-    if (!menu) return;
+    if (!menu || menu.classList.contains("is-open")) return;
     menu.classList.add("is-open");
     menu.setAttribute("aria-hidden", "false");
+    menu.inert = false;
     document.body.classList.add("menu-open");
     if (menuToggle) menuToggle.setAttribute("aria-expanded", "true");
-    window.setTimeout(function () {
-      if (menuNavLinks[0]) menuNavLinks[0].focus({ preventScroll: true });
-    }, 250);
+    menuInertTargets.forEach(function (element) {
+      element.inert = true;
+    });
+
+    window.clearTimeout(menuFocusTimer);
+    menuFocusTimer = window.setTimeout(function () {
+      if (menu.classList.contains("is-open") && menuNavLinks[0]) {
+        menuNavLinks[0].focus({ preventScroll: true });
+      }
+    }, 0);
   }
 
   function closeMenu(restoreFocus) {
     if (!menu) return;
+    window.clearTimeout(menuFocusTimer);
     menu.classList.remove("is-open");
     menu.setAttribute("aria-hidden", "true");
+    menu.inert = true;
     document.body.classList.remove("menu-open");
+    menuInertTargets.forEach(function (element) {
+      element.inert = false;
+    });
     if (menuToggle) {
       menuToggle.setAttribute("aria-expanded", "false");
       if (restoreFocus) menuToggle.focus({ preventScroll: true });
@@ -122,8 +147,28 @@
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && menu && menu.classList.contains("is-open")) {
+    if (!menu || !menu.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
       closeMenu(true);
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusable = Array.from(menu.querySelectorAll("a[href], button:not([disabled])"));
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey && (active === first || !menu.contains(active))) {
+      event.preventDefault();
+      last.focus({ preventScroll: true });
+    } else if (!event.shiftKey && (active === last || !menu.contains(active))) {
+      event.preventDefault();
+      first.focus({ preventScroll: true });
     }
   });
 
@@ -458,6 +503,7 @@
 
     dialog.showModal();
     document.body.classList.add("dialog-open");
+    if (dialogClose) dialogClose.focus({ preventScroll: true });
   }
 
   function closeProject() {
@@ -561,13 +607,69 @@
   const form = document.getElementById("contact-form");
 
   if (form) {
+    const status = form.querySelector(".form-status");
+    const fields = Array.from(form.querySelectorAll("input, select, textarea")).filter(function (field) {
+      return field.willValidate;
+    });
+
+    function setFieldError(field, message) {
+      const error = document.getElementById(field.id + "-error");
+      if (!error) return;
+
+      if (message) {
+        error.textContent = message;
+        error.hidden = false;
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", error.id);
+      } else {
+        error.textContent = "";
+        error.hidden = true;
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+      }
+    }
+
+    function validateField(field) {
+      if (field.validity.valid) {
+        setFieldError(field, "");
+        return true;
+      }
+
+      let message = "Please complete this field.";
+      if (field.validity.valueMissing) {
+        message = "This field is required.";
+      } else if (field.validity.typeMismatch && field.type === "email") {
+        message = "Enter an email address like name@studio.com.";
+      }
+      setFieldError(field, message);
+      return false;
+    }
+
+    fields.forEach(function (field) {
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+      field.addEventListener("change", function () {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+      field.addEventListener("blur", function () {
+        if (field.value.trim()) validateField(field);
+      });
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      const status = form.querySelector(".form-status");
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        if (status) status.textContent = "Please fill in the required fields so I can reply.";
+      const invalid = fields.filter(function (field) {
+        return !validateField(field);
+      });
+
+      if (invalid.length) {
+        if (status) {
+          status.classList.remove("is-success");
+          status.textContent = "Please check the highlighted fields so I can reply.";
+        }
+        invalid[0].focus();
         return;
       }
 
@@ -607,6 +709,26 @@
   /* ---------------------------------------------------------------------
      Smooth in-page links (respect reduced motion)
      --------------------------------------------------------------------- */
+  function moveFocusToTarget(target) {
+    if (!target) return;
+
+    if (target.id === "top") {
+      const logo = target.querySelector(".logo");
+      if (logo) {
+        logo.focus({ preventScroll: true });
+        return;
+      }
+    }
+
+    const heading = target.matches("h1, h2, h3") ? target : target.querySelector("h1, h2, h3");
+    const focusTarget = heading || target;
+
+    if (!focusTarget.hasAttribute("tabindex")) {
+      focusTarget.setAttribute("tabindex", "-1");
+    }
+    focusTarget.focus({ preventScroll: true });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
       const targetId = link.getAttribute("href");
@@ -617,6 +739,7 @@
       event.preventDefault();
       const behavior = reduceMotion.matches ? "auto" : "smooth";
       target.scrollIntoView({ behavior: behavior, block: "start" });
+      moveFocusToTarget(target);
 
       if (history.replaceState) {
         history.replaceState(null, "", targetId);

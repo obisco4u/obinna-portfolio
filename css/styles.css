@@ -542,6 +542,7 @@ textarea {
     visibility 0s linear 0.55s;
   padding-bottom: 2rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mobile-menu.is-open {
@@ -2069,9 +2070,9 @@ textarea {
 .field label {
   display: block;
   margin-bottom: 0.15rem;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -2086,12 +2087,15 @@ textarea {
   border-radius: 0;
   background: transparent;
   font-size: 0.92rem;
-  transition: border-color 0.2s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #969184;
+  color: var(--muted);
 }
 
 .field input:focus,
@@ -2099,6 +2103,24 @@ textarea {
 .field textarea:focus {
   outline: 0;
   border-bottom-color: var(--orange);
+  background-color: rgba(231, 84, 42, 0.05);
+  box-shadow: 0 2px 0 var(--orange);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-bottom-color: var(--orange-deep);
+  background-color: rgba(231, 84, 42, 0.04);
+  box-shadow: 0 2px 0 var(--orange-deep);
+}
+
+.field__error {
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--orange-deep);
 }
 
 .field textarea {
@@ -2119,7 +2141,7 @@ textarea {
 }
 
 .select-wrap select:invalid {
-  color: #969184;
+  color: var(--muted);
 }
 
 .select-wrap svg {
