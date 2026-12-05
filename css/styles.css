@@ -828,53 +828,40 @@ textarea {
   border: 1px solid rgba(22, 20, 15, 0.18);
 }
 
+.poster__art::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 4;
+  border: 1px solid rgba(250, 246, 236, 0.45);
+  pointer-events: none;
+}
+
+.poster__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .poster__grid {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image:
-    linear-gradient(to right, rgba(22, 20, 15, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 20, 15, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(250, 246, 236, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 246, 236, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
-}
-
-.poster__disc {
-  position: absolute;
-  right: -14%;
-  bottom: -18%;
-  width: 78%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.poster__ring {
-  position: absolute;
-  top: 7%;
-  right: 5%;
-  width: 55%;
-  aspect-ratio: 1;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  opacity: 0.4;
-}
-
-.poster__letter {
-  position: absolute;
-  left: -2%;
-  bottom: -5%;
-  z-index: 2;
-  font-family: var(--font-serif);
-  font-size: 15.5rem;
-  font-weight: 400;
-  line-height: 0.72;
-  letter-spacing: -0.04em;
-  color: var(--ink);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 
 .poster__checker {
   position: absolute;
+  top: 9%;
   right: 7%;
-  bottom: 9%;
   z-index: 3;
   width: 66px;
   height: 44px;
@@ -887,11 +874,15 @@ textarea {
   top: 0.8rem;
   left: 0.8rem;
   z-index: 3;
+  padding: 0.3rem 0.55rem;
+  background: rgba(22, 20, 15, 0.72);
   font-size: 0.5rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .poster__bottom {
@@ -2592,10 +2583,6 @@ textarea {
     width: min(100%, 380px);
   }
 
-  .poster__letter {
-    font-size: 13.5rem;
-  }
-
   .tool-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2634,10 +2621,6 @@ textarea {
   .hero-stage {
     width: min(100%, 360px);
     margin: 0 1.2rem 1.2rem 0;
-  }
-
-  .poster__letter {
-    font-size: 13rem;
   }
 
   .hero__facts {
@@ -2775,10 +2758,6 @@ textarea {
 
   .hero-stage {
     width: min(100%, 320px);
-  }
-
-  .poster__letter {
-    font-size: 11.5rem;
   }
 
   .poster__checker {
@@ -2922,10 +2901,6 @@ textarea {
 
   .hero-stage {
     width: min(100%, 285px);
-  }
-
-  .poster__letter {
-    font-size: 10rem;
   }
 
   .poster__side {

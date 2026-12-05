@@ -63,6 +63,7 @@ obinna-portfolio/
 ├─ assets/
 │  ├─ fonts/                  # Self-hosted WOFF2 files
 │  ├─ work/                   # Project covers, galleries, videos and posters
+│  ├─ hero-portrait.webp      # Portrait framed in the hero poster
 │  ├─ favicon.svg
 │  ├─ og-image.png            # 1200 × 630 social preview
 │  └─ obinna-cv.pdf           # Two-page PDF résumé
