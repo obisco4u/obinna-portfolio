@@ -234,7 +234,7 @@
       title: "NotJustEvent",
       eyebrow: "Marketing & product design · 2025",
       summary:
-        "NotJustEvent is a SaaS platform that connects event organisers with trusted vendors. As the graphic designer behind its marketing, I created social flyers, reels, blog covers and email templates — and designed the landing page and mobile app experience. The work supported a launch that welcomed over a thousand vendors and organisers.",
+        "NotJustEvent is a SaaS platform that connects event organisers with trusted vendors. As the graphic designer behind its marketing, I created social flyers, reels, blog covers and email templates, and designed the landing page and mobile app experience. The work supported a launch that welcomed over a thousand vendors and organisers.",
       role: "Graphic design, motion and product design",
       deliverables: ["Social flyers & reels", "Blog covers", "Email templates", "Landing page & app UI"],
       tools: "Photoshop · Illustrator · After Effects · Figma",
@@ -276,7 +276,7 @@
       title: "REI Opt Outside",
       eyebrow: "Social campaign · 2023",
       summary:
-        "A set of ad mockups exploring REI's Opt Outside campaign across social and outdoor placements. Expansive outdoor imagery and clear, confident typography keep the message immediate in a feed or on the street.",
+        "A set of ad mockups exploring REI's Opt Outside campaign across social and outdoor placements. Expansive outdoor imagery and clear, confident type keep the message immediate in a feed or on the street.",
       role: "Campaign design & mockup art direction",
       deliverables: ["Social ad mockups", "Out-of-home placements", "Campaign visuals"],
       tools: "Photoshop · Illustrator",
@@ -295,7 +295,7 @@
       title: "Pay with Tether",
       eyebrow: "Campaign & motion · 2023",
       summary:
-        "A multi-touch campaign for Pay with Tether. I designed the social flyers, built the campaign video and shaped the landing page — keeping one clear visual language across every touchpoint.",
+        "A multi-touch campaign for Pay with Tether. I designed the social flyers, built the campaign video and shaped the landing page, keeping one clear visual language across every touchpoint.",
       role: "Campaign design, motion & landing page",
       deliverables: ["Social flyers", "Campaign video", "Landing page"],
       tools: "Photoshop · Illustrator · After Effects · Figma",
@@ -319,7 +319,7 @@
       title: "Truzact",
       eyebrow: "Product marketing · 2023",
       summary:
-        "Truzact is a crypto savings and investment app. Working with the founders and marketing team, I created a friendly fintech visual language — blue, human and approachable — and produced the product videos and social flyers used to promote new features.",
+        "Truzact is a crypto savings and investment app. Working with the founders and marketing team, I created a friendly fintech visual language (blue, human, approachable) and produced the product videos and social flyers used to promote new features.",
       role: "Visual design, motion & campaign assets",
       deliverables: ["Product videos", "Social flyers", "Feature update graphics"],
       tools: "Photoshop · Illustrator · After Effects",
@@ -343,7 +343,7 @@
       title: "Coders Triangle",
       eyebrow: "Rebranding · 2023",
       summary:
-        "A full rebrand for Coders Triangle. I interviewed the founders to understand the brand's goals, audience and the emotions the logo should evoke, then moved from notes and sketches to a final identity the team loved. The system rolled out across social banners and motion.",
+        "A full rebrand for Coders Triangle. I interviewed the founders to understand the brand's goals, audience and the emotions the logo should evoke, then moved from notes and sketches to a final identity the team approved. The system rolled out across social banners and motion.",
       role: "Brand strategy, identity design & rollout",
       deliverables: ["Logo redesign", "Brand system", "Social banners", "Logo animation"],
       tools: "Illustrator · Photoshop · After Effects",
@@ -367,7 +367,7 @@
       title: "SkiipeApp",
       eyebrow: "App launch · 2023",
       summary:
-        "Skiipe is a social e-commerce app connecting people with merchants nearby. I worked with the founders to translate their vision into launch visuals for the App Store and Google Play, plus a product video, logo animation and Instagram carousels that helped explain the app to new users.",
+        "Skiipe is a social e-commerce app connecting people with merchants nearby. I worked with the founders to translate their vision into launch visuals for the App Store and Google Play, plus a product video, logo animation and Instagram carousels that explained the app to new users.",
       role: "Visual design, motion & launch campaign",
       deliverables: ["App store banners", "Product video", "Logo animation", "Social carousels"],
       tools: "Photoshop · Illustrator · After Effects · Figma",
@@ -590,13 +590,13 @@
         navigator.clipboard
           .writeText(text)
           .then(function () {
-            showToast("Email copied — talk soon.");
+            showToast("Email copied. Talk soon.");
           })
           .catch(function () {
-            showToast(legacyCopy(text) ? "Email copied — talk soon." : text);
+            showToast(legacyCopy(text) ? "Email copied. Talk soon." : text);
           });
       } else {
-        showToast(legacyCopy(text) ? "Email copied — talk soon." : text);
+        showToast(legacyCopy(text) ? "Email copied. Talk soon." : text);
       }
     });
   });
@@ -678,7 +678,7 @@
       const type = form.elements["project-type"].value;
       const message = form.elements.message.value.trim();
 
-      const subject = "Project enquiry — " + type + " (" + name + ")";
+      const subject = "Project enquiry: " + type + " (" + name + ")";
       const body =
         "Hi Obinna,\n\n" +
         "Name: " +
@@ -689,7 +689,7 @@
         type +
         "\n\n" +
         message +
-        "\n\n— Sent from your portfolio site";
+        "\n\nSent from your portfolio site";
 
       if (status) {
         status.textContent = "Opening your email app…";
