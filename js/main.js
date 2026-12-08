@@ -284,11 +284,11 @@
       alt: "REI Opt Outside social media ad mockups with outdoor imagery",
       dribbble:
         "https://dribbble.com/shots/23590137-Ad-Mockups-for-REI-Opt-Outside-Social-Media-Marketing-Campaign",
-      casePage: "work/rei-opt-outside.html",
       media: [
-        { type: "image", src: "assets/work/rei-opt-outside/shot-1.webp", alt: "REI Opt Outside campaign ad mockup" },
-        { type: "image", src: "assets/work/rei-opt-outside/shot-2.webp", alt: "REI Opt Outside outdoor placement mockup" },
-        { type: "image", src: "assets/work/rei-opt-outside/shot-3.webp", alt: "REI Opt Outside social campaign mockup" },
+        { type: "image", src: "assets/work/rei-opt-outside/cover.webp", alt: "REI Opt Outside campaign ad mockup" },
+        { type: "image", src: "assets/work/rei-opt-outside/1.webp", alt: "REI Opt Outside social media ad" },
+        { type: "image", src: "assets/work/rei-opt-outside/2.webp", alt: "REI Opt Outside outdoor placement" },
+        { type: "image", src: "assets/work/rei-opt-outside/3.webp", alt: "REI Opt Outside campaign graphic" },
       ],
     },
     "pay-with-tether": {
@@ -302,17 +302,17 @@
       cover: "assets/work/pay-with-tether/cover.webp",
       alt: "Pay with Tether campaign flyers and green brand visuals",
       dribbble: "https://dribbble.com/shots/21704770-Pay-with-Tether-Marketing-Campaign",
-      casePage: "work/pay-with-tether.html",
       media: [
-        { type: "image", src: "assets/work/pay-with-tether/shot-1.webp", alt: "Pay with Tether marketing campaign overview" },
-        { type: "image", src: "assets/work/pay-with-tether/shot-2.webp", alt: "Pay with Tether social media flyers" },
+        { type: "image", src: "assets/work/pay-with-tether/cover.webp", alt: "Pay with Tether campaign overview" },
+        { type: "image", src: "assets/work/pay-with-tether/1.webp", alt: "Pay with Tether social media flyer" },
+        { type: "image", src: "assets/work/pay-with-tether/2.webp", alt: "Pay with Tether campaign graphic" },
+        { type: "image", src: "assets/work/pay-with-tether/3.webp", alt: "Pay with Tether landing page visual" },
         {
           type: "video",
           src: "assets/work/pay-with-tether/video.mp4",
           poster: "assets/work/pay-with-tether/video-poster.webp",
           alt: "Pay with Tether campaign video",
         },
-        { type: "image", src: "assets/work/pay-with-tether/3.webp", alt: "Pay with Tether landing page visual" },
       ],
     },
     truzact: {
@@ -512,14 +512,9 @@
 
   document.querySelectorAll("[data-project]").forEach(function (card) {
     const key = card.dataset.project;
-    const project = projects[key];
 
     const open = function (event) {
       if (event.type === "click" && event.target.closest("a")) return;
-      if (project && project.casePage) {
-        window.location.href = project.casePage;
-        return;
-      }
       openProject(key);
     };
 
@@ -527,10 +522,10 @@
       const button = event.target.closest(".work-card__media");
       if (button) {
         event.preventDefault();
+        openProject(key);
+      } else {
         open(event);
-        return;
       }
-      open(event);
     });
   });
 
