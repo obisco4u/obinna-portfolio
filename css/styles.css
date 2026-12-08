@@ -1149,10 +1149,6 @@ textarea {
   grid-column: span 5;
 }
 
-.work-card--third {
-  grid-column: span 4;
-}
-
 .work-card__media {
   position: relative;
   display: block;
@@ -2602,8 +2598,7 @@ textarea {
 
   .work-card,
   .work-card--lg,
-  .work-card--sm,
-  .work-card--third {
+  .work-card--sm {
     grid-column: span 6;
   }
 
@@ -2763,8 +2758,7 @@ textarea {
 
   .work-card,
   .work-card--lg,
-  .work-card--sm,
-  .work-card--third {
+  .work-card--sm {
     grid-column: auto;
   }
 
