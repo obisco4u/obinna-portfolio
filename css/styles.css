@@ -1142,7 +1142,6 @@ textarea {
   top: calc(var(--header-h) + 1rem);
   background: var(--bone);
   transform-origin: top center;
-  will-change: scale;
 }
 
 @media (min-width: 681px) {

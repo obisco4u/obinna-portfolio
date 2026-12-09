@@ -430,21 +430,31 @@
      Each project card sticks under the header; as the next card slides
      over it, the covered card scales down towards 0.8 (scroll-linked,
      the Portavia stacking effect). The banner closing the section acts
-     as the final cover for the last card. Motion is smoothed with a
-     frame loop that eases each card's scale towards its scroll target
-     and stops once settled.
+     as the final cover for the last card.
+
+     Fluidity (Apple HIG motion guidance: feedback should follow the
+     gesture directly, stay brief, and never lag the input):
+     - No layout reads per frame. Natural card positions are cached
+       (grid top + layout heights, both immune to sticky/scale shifts)
+       and re-measured only on load/fonts/resize.
+     - Scale maps 1:1 to scroll position — applied on the compositor
+       via the CSS `scale` property, with no smoothing lag trailing
+       the finger and no writes when a card's value is unchanged.
+     - The frame loop only runs while the section is near the viewport.
      --------------------------------------------------------------------- */
   const stackCards = Array.from(
     document.querySelectorAll(".work-grid > .work-card:not(.work-card--wide)")
   );
   const stackBanner = document.querySelector(".work-card--wide");
+  const stackGrid = document.querySelector(".work-grid");
 
-  if (stackCards.length && !reduceMotion.matches) {
+  if (stackCards.length && stackGrid && !reduceMotion.matches) {
     let stickyTop = 100;
     let viewportH = window.innerHeight;
-    let stackRunning = false;
-    let lastFrameTime = 0;
-    const displayedScales = stackCards.map(function () {
+    let stackTicking = false;
+    let stackDocTops = [];
+    let stackDocBottom = 0;
+    const appliedScales = stackCards.map(function () {
       return 1;
     });
 
@@ -458,69 +468,79 @@
       );
       stickyTop = (isNaN(headerToken) ? 84 : headerToken) + 16;
       viewportH = window.innerHeight;
+
+      // Natural (unstuck) document positions from the static grid
+      // container plus layout heights/margins — valid at any scroll
+      // position and unaffected by sticky shifts or scale transforms.
+      let cursor = stackGrid.getBoundingClientRect().top + window.scrollY;
+      const items = stackBanner
+        ? stackCards.concat(stackBanner)
+        : stackCards;
+      stackDocTops = items.map(function (el) {
+        const top = cursor;
+        const marginBottom =
+          parseFloat(getComputedStyle(el).marginBottom) || 0;
+        cursor += el.offsetHeight + marginBottom;
+        return top;
+      });
+      stackDocBottom = cursor;
     }
 
-    function stackTargets() {
-      // Batch all reads first, then writes happen in the frame loop.
-      return stackCards.map(function (card, index) {
-        const cover = stackCards[index + 1] || stackBanner;
-        if (!cover) return 1;
-        const coverTop = cover.getBoundingClientRect().top;
-        const travel = Math.max(1, viewportH - stickyTop);
-        const progress = Math.min(
-          1,
-          Math.max(0, (viewportH - coverTop) / travel)
-        );
-        return 1 - progress * 0.2;
-      });
-    }
+    function stackFrame() {
+      stackTicking = false;
+      const y = window.scrollY;
 
-    function stackFrame(now) {
-      if (!lastFrameTime) lastFrameTime = now;
-      const dt = Math.min(50, now - lastFrameTime);
-      lastFrameTime = now;
-
-      const targets = stackTargets();
-      // Time-based smoothing: ease ~90% of the remaining distance per
-      // 90ms, frame-rate independent, so fast flicks stay responsive
-      // and slow scrolls feel silky instead of stepped.
-      const ease = 1 - Math.exp(-dt / 90);
-      let settled = true;
-
-      stackCards.forEach(function (card, index) {
-        const target = targets[index];
-        const current = displayedScales[index];
-        const next = current + (target - current) * ease;
-        displayedScales[index] =
-          Math.abs(target - next) < 0.0005 ? target : next;
-        if (displayedScales[index] !== target) settled = false;
-        card.style.scale =
-          displayedScales[index] >= 0.9995
-            ? ""
-            : displayedScales[index].toFixed(4);
-      });
-
-      if (settled) {
-        stackRunning = false;
-        lastFrameTime = 0;
+      // Sleep while the section is far from the viewport.
+      if (y + viewportH < stackDocTops[0] - 200 || y > stackDocBottom + 200) {
         return;
       }
-      window.requestAnimationFrame(stackFrame);
+
+      const travel = Math.max(1, viewportH - stickyTop);
+
+      stackCards.forEach(function (card, index) {
+        const coverDocTop = stackDocTops[index + 1];
+        if (coverDocTop === undefined) return;
+        // Pure arithmetic from the cached layout: no reads, no reflow.
+        const progress = Math.min(
+          1,
+          Math.max(0, (viewportH - (coverDocTop - y)) / travel)
+        );
+        const scale = Math.round((1 - progress * 0.2) * 1000) / 1000;
+        if (scale === appliedScales[index]) return;
+        appliedScales[index] = scale;
+        card.style.scale = scale >= 0.9995 ? "" : String(scale);
+        // Promote a layer only while this card is actually transitioning.
+        card.style.willChange =
+          progress > 0.02 && progress < 0.98 ? "scale" : "";
+      });
     }
 
     function requestStackUpdate() {
-      if (!stackRunning) {
-        stackRunning = true;
-        lastFrameTime = 0;
+      if (!stackTicking) {
+        stackTicking = true;
         window.requestAnimationFrame(stackFrame);
       }
     }
 
+    let resizeTimer = 0;
     window.addEventListener("scroll", requestStackUpdate, { passive: true });
     window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        measureStack();
+        requestStackUpdate();
+      }, 120);
+    });
+    window.addEventListener("load", function () {
       measureStack();
       requestStackUpdate();
     });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measureStack();
+        requestStackUpdate();
+      });
+    }
     measureStack();
     requestStackUpdate();
   }
