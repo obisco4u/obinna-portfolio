@@ -440,7 +440,6 @@
   const stackBanner = document.querySelector(".work-card--wide");
 
   if (stackCards.length && !reduceMotion.matches) {
-    const stackHeader = document.querySelector(".site-header");
     let stickyTop = 100;
     let viewportH = window.innerHeight;
     let stackRunning = false;
@@ -450,8 +449,14 @@
     });
 
     function measureStack() {
-      stickyTop =
-        (stackHeader ? stackHeader.getBoundingClientRect().height : 84) + 16;
+      // Match the CSS stick offset exactly (the header element can be
+      // shorter than its --header-h token on small screens).
+      const headerToken = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--header-h"
+        )
+      );
+      stickyTop = (isNaN(headerToken) ? 84 : headerToken) + 16;
       viewportH = window.innerHeight;
     }
 
@@ -474,14 +479,6 @@
       if (!lastFrameTime) lastFrameTime = now;
       const dt = Math.min(50, now - lastFrameTime);
       lastFrameTime = now;
-
-      if (window.innerWidth < 681) {
-        stackCards.forEach(function (card) {
-          card.style.scale = "";
-        });
-        stackRunning = false;
-        return;
-      }
 
       const targets = stackTargets();
       // Time-based smoothing: ease ~90% of the remaining distance per
