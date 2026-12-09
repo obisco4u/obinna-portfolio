@@ -1131,9 +1131,53 @@ textarea {
    -------------------------------------------------------------------------- */
 
 .work-grid {
+  display: block;
+}
+
+/* Each big/small pair is a row that sticks under the header while the
+   next row slides over it; JS scales the covered row down to 0.8
+   (the Portavia stacking effect, adapted to the zigzag pairs). */
+.work-row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1.25rem, 2.4vw, 2rem);
+  column-gap: clamp(1.25rem, 2.4vw, 2rem);
+  margin-bottom: clamp(2.2rem, 4vw, 3.5rem);
+  background: var(--bone);
+  transform-origin: top center;
+}
+
+.work-row:nth-child(1) {
+  z-index: 1;
+}
+
+.work-row:nth-child(2) {
+  z-index: 2;
+}
+
+.work-row:nth-child(3) {
+  z-index: 3;
+}
+
+.work-row:nth-child(4) {
+  z-index: 4;
+}
+
+.work-row:nth-child(5) {
+  z-index: 5;
+}
+
+@media (min-width: 681px) {
+  .work-row {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-row {
+    position: static;
+    transform: none !important;
+  }
 }
 
 .work-card {
@@ -1150,7 +1194,10 @@ textarea {
 }
 
 .work-card--wide {
+  display: block;
   grid-column: span 12;
+  position: relative;
+  z-index: 6;
 }
 
 /* Closing Dribbble banner spans a full row instead of a 4:3 tile */
@@ -2620,6 +2667,11 @@ textarea {
     gap: 2.5rem 1.5rem;
   }
 
+  .work-row {
+    column-gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
   .about__grid {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -2768,6 +2820,11 @@ textarea {
   .work-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+
+  .work-row {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
   }
 
   .work-card,

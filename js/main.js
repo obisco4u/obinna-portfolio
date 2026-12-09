@@ -426,6 +426,62 @@
   });
 
   /* ---------------------------------------------------------------------
+     Work section sticky stacking
+     Each pair row sticks under the header; as the next row slides over
+     it, the covered row scales down towards 0.8 (scroll-linked, the
+     Portavia stacking effect adapted to the zigzag pairs). The banner
+     closing the grid acts as the final cover for the last row.
+     --------------------------------------------------------------------- */
+  const stackRows = Array.from(document.querySelectorAll(".work-row"));
+  const stackBanner = document.querySelector(".work-card--wide");
+
+  if (stackRows.length && !reduceMotion.matches) {
+    let stackTicking = false;
+
+    function updateStack() {
+      stackTicking = false;
+
+      if (window.innerWidth < 681) {
+        stackRows.forEach(function (row) {
+          row.style.transform = "";
+        });
+        return;
+      }
+
+      const headerEl = document.querySelector(".site-header");
+      const stickyTop =
+        (headerEl ? headerEl.getBoundingClientRect().height : 84) + 16;
+      const viewportH = window.innerHeight;
+      const travel = Math.max(1, viewportH - stickyTop);
+
+      stackRows.forEach(function (row, index) {
+        const cover = stackRows[index + 1] || stackBanner;
+        if (!cover) return;
+
+        const coverTop = cover.getBoundingClientRect().top;
+        const progress = Math.min(
+          1,
+          Math.max(0, (viewportH - coverTop) / travel)
+        );
+        const scale = 1 - progress * 0.2;
+        row.style.transform =
+          scale >= 0.999 ? "" : "scale(" + scale.toFixed(4) + ")";
+      });
+    }
+
+    function requestStackUpdate() {
+      if (!stackTicking) {
+        stackTicking = true;
+        window.requestAnimationFrame(updateStack);
+      }
+    }
+
+    window.addEventListener("scroll", requestStackUpdate, { passive: true });
+    window.addEventListener("resize", requestStackUpdate);
+    updateStack();
+  }
+
+  /* ---------------------------------------------------------------------
      Case-study image lightbox
      Click or tap a case image to view it full size; click again to zoom
      to its natural size. Arrow keys browse, Escape closes.
