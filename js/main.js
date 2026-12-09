@@ -425,6 +425,182 @@
     });
   });
 
+  /* ---------------------------------------------------------------------
+     Case-study image lightbox
+     Click or tap a case image to view it full size; click again to zoom
+     to its natural size. Arrow keys browse, Escape closes.
+     --------------------------------------------------------------------- */
+  const lightboxItems = Array.from(
+    document.querySelectorAll(".case-hero__media img, .case-flow .case-media img")
+  )
+    .filter(function (img) {
+      return !img.closest("a");
+    })
+    .map(function (img) {
+      const figure = img.closest("figure");
+      const captionEl = figure ? figure.querySelector("figcaption") : null;
+      return {
+        img: img,
+        trigger: figure || img,
+        src: img.currentSrc || img.src,
+        alt: img.alt || "",
+        caption:
+          (captionEl && captionEl.textContent.trim()) || img.alt || "",
+      };
+    });
+
+  if (lightboxItems.length) {
+    const lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Image viewer");
+    lightbox.hidden = true;
+    lightbox.innerHTML =
+      '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close image viewer">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>' +
+      '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous image">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>' +
+      '<button type="button" class="lightbox__btn lightbox__next" aria-label="Next image">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>' +
+      '<div class="lightbox__stage"><img alt="" /></div>' +
+      '<p class="lightbox__caption"><span class="lightbox__caption-text"></span>' +
+      '<span class="lightbox__count"></span></p>';
+    document.body.appendChild(lightbox);
+
+    const stage = lightbox.querySelector(".lightbox__stage");
+    const stageImg = stage.querySelector("img");
+    const captionText = lightbox.querySelector(".lightbox__caption-text");
+    const counter = lightbox.querySelector(".lightbox__count");
+    const closeBtn = lightbox.querySelector(".lightbox__close");
+    const prevBtn = lightbox.querySelector(".lightbox__prev");
+    const nextBtn = lightbox.querySelector(".lightbox__next");
+    const multiple = lightboxItems.length > 1;
+
+    let currentIndex = 0;
+    let lastTrigger = null;
+    let isOpen = false;
+
+    prevBtn.hidden = !multiple;
+    nextBtn.hidden = !multiple;
+
+    function preloadItem(index) {
+      const item = lightboxItems[index];
+      if (!item) return;
+      const preloader = new Image();
+      preloader.src = item.src;
+    }
+
+    function showItem(index) {
+      currentIndex =
+        ((index % lightboxItems.length) + lightboxItems.length) %
+        lightboxItems.length;
+      const item = lightboxItems[currentIndex];
+
+      lightbox.classList.remove("is-zoomed");
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+      stageImg.src = item.src;
+      stageImg.alt = item.alt;
+      captionText.textContent = item.caption;
+      counter.textContent =
+        lightboxItems.length > 1
+          ? currentIndex + 1 + " / " + lightboxItems.length
+          : "";
+
+      if (multiple) {
+        preloadItem(currentIndex + 1);
+        preloadItem(currentIndex - 1);
+      }
+    }
+
+    function openLightbox(index, trigger) {
+      lastTrigger = trigger || null;
+      isOpen = true;
+      showItem(index);
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+      window.requestAnimationFrame(function () {
+        lightbox.classList.add("is-open");
+      });
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeLightbox() {
+      isOpen = false;
+      lightbox.classList.remove("is-open", "is-zoomed");
+      lightbox.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      stageImg.removeAttribute("src");
+      if (lastTrigger && document.contains(lastTrigger)) {
+        lastTrigger.focus({ preventScroll: true });
+      }
+    }
+
+    lightboxItems.forEach(function (item, index) {
+      const trigger = item.trigger;
+      trigger.setAttribute("tabindex", "0");
+      trigger.setAttribute("role", "button");
+      trigger.setAttribute(
+        "aria-label",
+        item.caption ? "View full-size image: " + item.caption : "View full-size image"
+      );
+
+      item.img.addEventListener("click", function (event) {
+        event.preventDefault();
+        openLightbox(index, trigger);
+      });
+
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(index, trigger);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", function () {
+      showItem(currentIndex - 1);
+    });
+    nextBtn.addEventListener("click", function () {
+      showItem(currentIndex + 1);
+    });
+
+    stage.addEventListener("click", function (event) {
+      if (event.target === stageImg) {
+        lightbox.classList.toggle("is-zoomed");
+      } else if (event.target === stage) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!isOpen) return;
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft" && multiple) {
+        showItem(currentIndex - 1);
+      } else if (event.key === "ArrowRight" && multiple) {
+        showItem(currentIndex + 1);
+      } else if (event.key === "Tab") {
+        const focusable = [closeBtn, prevBtn, nextBtn].filter(function (button) {
+          return !button.hidden;
+        });
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   // Initial paint
   onScroll();
 })();
