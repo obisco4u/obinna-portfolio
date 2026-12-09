@@ -1149,8 +1149,14 @@ textarea {
   grid-column: span 5;
 }
 
-.work-card--third {
-  grid-column: span 4;
+.work-card--wide {
+  grid-column: span 12;
+}
+
+/* Closing Dribbble banner spans a full row instead of a 4:3 tile */
+.work-card--wide .work-card__media--more {
+  aspect-ratio: auto;
+  min-height: clamp(210px, 24vw, 260px);
 }
 
 .work-card__media {
@@ -2602,9 +2608,12 @@ textarea {
 
   .work-card,
   .work-card--lg,
-  .work-card--sm,
-  .work-card--third {
+  .work-card--sm {
     grid-column: span 6;
+  }
+
+  .work-card--wide {
+    grid-column: span 12;
   }
 
   .work-grid {
@@ -2764,7 +2773,7 @@ textarea {
   .work-card,
   .work-card--lg,
   .work-card--sm,
-  .work-card--third {
+  .work-card--wide {
     grid-column: auto;
   }
 
