@@ -506,14 +506,26 @@ body.lightbox-open {
 .lightbox__stage {
   flex: 1;
   min-height: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  /* Safe centering: when the (zoomed) image overflows, it aligns to the
+     start edge so every corner stays reachable by scrolling instead of
+     being cropped off-centre. The plain `center` line is the fallback
+     for engines without `safe` alignment. */
+  justify-content: center;
+  justify-content: safe center;
+  align-items: center;
+  align-items: safe center;
   padding: 4.25rem 4.75rem 0.75rem;
   overflow: hidden;
 }
 
 .lightbox__stage img {
   display: block;
+  /* min-size: 0 lets the image shrink below its intrinsic size so the
+     max-width/max-height caps always win — without it, the automatic
+     minimum size keeps the image at full height and the stage crops it. */
+  min-width: 0;
+  min-height: 0;
   width: auto;
   height: auto;
   max-width: 100%;
@@ -525,15 +537,14 @@ body.lightbox-open {
 }
 
 .lightbox.is-zoomed .lightbox__stage {
-  display: flex;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 .lightbox.is-zoomed .lightbox__stage img {
+  flex: none;
   max-width: none;
   max-height: none;
-  margin: auto;
   cursor: zoom-out;
 }
 
