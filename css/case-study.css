@@ -284,6 +284,10 @@
   columns: 1;
 }
 
+.case-wall.case-wall--2 {
+  columns: 2;
+}
+
 .case-wall .case-media {
   break-inside: avoid;
   margin: 0 0 clamp(1rem, 2vw, 1.5rem);
@@ -450,7 +454,8 @@
     font-size: clamp(2.35rem, 13vw, 3.2rem);
   }
 
-  .case-wall {
+  .case-wall,
+  .case-wall.case-wall--2 {
     columns: 1;
   }
 
