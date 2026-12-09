@@ -427,58 +427,105 @@
 
   /* ---------------------------------------------------------------------
      Work section sticky stacking
-     Each pair row sticks under the header; as the next row slides over
-     it, the covered row scales down towards 0.8 (scroll-linked, the
-     Portavia stacking effect adapted to the zigzag pairs). The banner
-     closing the grid acts as the final cover for the last row.
+     Each project card sticks under the header; as the next card slides
+     over it, the covered card scales down towards 0.8 (scroll-linked,
+     the Portavia stacking effect). The banner closing the section acts
+     as the final cover for the last card. Motion is smoothed with a
+     frame loop that eases each card's scale towards its scroll target
+     and stops once settled.
      --------------------------------------------------------------------- */
-  const stackRows = Array.from(document.querySelectorAll(".work-row"));
+  const stackCards = Array.from(
+    document.querySelectorAll(".work-grid > .work-card:not(.work-card--wide)")
+  );
   const stackBanner = document.querySelector(".work-card--wide");
 
-  if (stackRows.length && !reduceMotion.matches) {
-    let stackTicking = false;
+  if (stackCards.length && !reduceMotion.matches) {
+    const stackHeader = document.querySelector(".site-header");
+    let stickyTop = 100;
+    let viewportH = window.innerHeight;
+    let stackRunning = false;
+    let lastFrameTime = 0;
+    const displayedScales = stackCards.map(function () {
+      return 1;
+    });
 
-    function updateStack() {
-      stackTicking = false;
+    function measureStack() {
+      stickyTop =
+        (stackHeader ? stackHeader.getBoundingClientRect().height : 84) + 16;
+      viewportH = window.innerHeight;
+    }
 
-      if (window.innerWidth < 681) {
-        stackRows.forEach(function (row) {
-          row.style.transform = "";
-        });
-        return;
-      }
-
-      const headerEl = document.querySelector(".site-header");
-      const stickyTop =
-        (headerEl ? headerEl.getBoundingClientRect().height : 84) + 16;
-      const viewportH = window.innerHeight;
-      const travel = Math.max(1, viewportH - stickyTop);
-
-      stackRows.forEach(function (row, index) {
-        const cover = stackRows[index + 1] || stackBanner;
-        if (!cover) return;
-
+    function stackTargets() {
+      // Batch all reads first, then writes happen in the frame loop.
+      return stackCards.map(function (card, index) {
+        const cover = stackCards[index + 1] || stackBanner;
+        if (!cover) return 1;
         const coverTop = cover.getBoundingClientRect().top;
+        const travel = Math.max(1, viewportH - stickyTop);
         const progress = Math.min(
           1,
           Math.max(0, (viewportH - coverTop) / travel)
         );
-        const scale = 1 - progress * 0.2;
-        row.style.transform =
-          scale >= 0.999 ? "" : "scale(" + scale.toFixed(4) + ")";
+        return 1 - progress * 0.2;
       });
     }
 
+    function stackFrame(now) {
+      if (!lastFrameTime) lastFrameTime = now;
+      const dt = Math.min(50, now - lastFrameTime);
+      lastFrameTime = now;
+
+      if (window.innerWidth < 681) {
+        stackCards.forEach(function (card) {
+          card.style.scale = "";
+        });
+        stackRunning = false;
+        return;
+      }
+
+      const targets = stackTargets();
+      // Time-based smoothing: ease ~90% of the remaining distance per
+      // 90ms, frame-rate independent, so fast flicks stay responsive
+      // and slow scrolls feel silky instead of stepped.
+      const ease = 1 - Math.exp(-dt / 90);
+      let settled = true;
+
+      stackCards.forEach(function (card, index) {
+        const target = targets[index];
+        const current = displayedScales[index];
+        const next = current + (target - current) * ease;
+        displayedScales[index] =
+          Math.abs(target - next) < 0.0005 ? target : next;
+        if (displayedScales[index] !== target) settled = false;
+        card.style.scale =
+          displayedScales[index] >= 0.9995
+            ? ""
+            : displayedScales[index].toFixed(4);
+      });
+
+      if (settled) {
+        stackRunning = false;
+        lastFrameTime = 0;
+        return;
+      }
+      window.requestAnimationFrame(stackFrame);
+    }
+
     function requestStackUpdate() {
-      if (!stackTicking) {
-        stackTicking = true;
-        window.requestAnimationFrame(updateStack);
+      if (!stackRunning) {
+        stackRunning = true;
+        lastFrameTime = 0;
+        window.requestAnimationFrame(stackFrame);
       }
     }
 
     window.addEventListener("scroll", requestStackUpdate, { passive: true });
-    window.addEventListener("resize", requestStackUpdate);
-    updateStack();
+    window.addEventListener("resize", function () {
+      measureStack();
+      requestStackUpdate();
+    });
+    measureStack();
+    requestStackUpdate();
   }
 
   /* ---------------------------------------------------------------------

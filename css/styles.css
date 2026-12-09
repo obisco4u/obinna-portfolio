@@ -1134,70 +1134,84 @@ textarea {
   display: block;
 }
 
-/* Each big/small pair is a row that sticks under the header while the
-   next row slides over it; JS scales the covered row down to 0.8
-   (the Portavia stacking effect, adapted to the zigzag pairs). */
-.work-row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1.25rem, 2.4vw, 2rem);
-  margin-bottom: clamp(2.2rem, 4vw, 3.5rem);
-  background: var(--bone);
-  transform-origin: top center;
-}
-
-.work-row:nth-child(1) {
-  z-index: 1;
-}
-
-.work-row:nth-child(2) {
-  z-index: 2;
-}
-
-.work-row:nth-child(3) {
-  z-index: 3;
-}
-
-.work-row:nth-child(4) {
-  z-index: 4;
-}
-
-.work-row:nth-child(5) {
-  z-index: 5;
-}
-
+/* Each project is one full-width card that sticks under the header
+   while the next card slides over it; JS scales the covered card
+   down to 0.8 (the Portavia stacking effect). */
 @media (min-width: 681px) {
-  .work-row {
+  .work-card:not(.work-card--wide) {
     position: sticky;
     top: calc(var(--header-h) + 1rem);
+    background: var(--bone);
+    transform-origin: top center;
+    will-change: scale;
+  }
+
+  /* Cap media height to the viewport so a stuck card (media + meta)
+     always fits fully below the header, even on short windows. */
+  .work-card:not(.work-card--wide) .work-card__media {
+    aspect-ratio: auto;
+    height: clamp(300px, calc(100vh - var(--header-h) - 6.5rem), 700px);
+    height: clamp(300px, calc(100dvh - var(--header-h) - 6.5rem), 700px);
   }
 }
 
+.work-grid > .work-card:nth-child(1) {
+  z-index: 1;
+}
+
+.work-grid > .work-card:nth-child(2) {
+  z-index: 2;
+}
+
+.work-grid > .work-card:nth-child(3) {
+  z-index: 3;
+}
+
+.work-grid > .work-card:nth-child(4) {
+  z-index: 4;
+}
+
+.work-grid > .work-card:nth-child(5) {
+  z-index: 5;
+}
+
+.work-grid > .work-card:nth-child(6) {
+  z-index: 6;
+}
+
+.work-grid > .work-card:nth-child(7) {
+  z-index: 7;
+}
+
+.work-grid > .work-card:nth-child(8) {
+  z-index: 8;
+}
+
+.work-grid > .work-card:nth-child(9) {
+  z-index: 9;
+}
+
+.work-grid > .work-card:nth-child(10) {
+  z-index: 10;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .work-row {
+  .work-card:not(.work-card--wide) {
     position: static;
-    transform: none !important;
+    scale: none !important;
   }
 }
 
 .work-card {
-  grid-column: span 6;
   min-width: 0;
-}
-
-.work-card--lg {
-  grid-column: span 7;
-}
-
-.work-card--sm {
-  grid-column: span 5;
+  margin-bottom: clamp(2.2rem, 4vw, 3.5rem);
 }
 
 .work-card--wide {
   display: block;
-  grid-column: span 12;
   position: relative;
-  z-index: 6;
+  z-index: 11;
+  margin-bottom: 0;
 }
 
 /* Closing Dribbble banner spans a full row instead of a 4:3 tile */
@@ -2667,8 +2681,7 @@ textarea {
     gap: 2.5rem 1.5rem;
   }
 
-  .work-row {
-    column-gap: 1.5rem;
+  .work-card {
     margin-bottom: 2.5rem;
   }
 
@@ -2820,11 +2833,6 @@ textarea {
   .work-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-  }
-
-  .work-row {
-    grid-template-columns: 1fr;
-    row-gap: 2.5rem;
   }
 
   .work-card,
