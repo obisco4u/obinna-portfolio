@@ -316,12 +316,14 @@
 /* Carousel ----------------------------------------------------------------- */
 
 .case-carousel {
+  --carousel-gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  --carousel-peek: clamp(48px, 7vw, 120px);
   min-width: 0;
 }
 
 .case-carousel__track {
   display: flex;
-  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  gap: var(--carousel-gap);
   padding-bottom: 0.35rem;
   overflow-x: auto;
   overflow-y: hidden;
@@ -343,8 +345,14 @@
 }
 
 .case-carousel__slide {
-  flex: 0 0 clamp(230px, 30vw, 380px);
+  flex: 0 0 calc(100% - var(--carousel-peek));
   scroll-snap-align: start;
+}
+
+/* Lets the final slide align to the left edge instead of clamping mid-slide. */
+.case-carousel__track::after {
+  content: "";
+  flex: 0 0 calc(var(--carousel-peek) - var(--carousel-gap));
 }
 
 .case-carousel__bar {
