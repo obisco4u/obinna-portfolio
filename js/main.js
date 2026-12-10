@@ -554,7 +554,7 @@
     document.querySelectorAll(".case-hero__media img, .case-flow .case-media img")
   )
     .filter(function (img) {
-      return !img.closest("a");
+      return !img.closest("a") && !img.closest(".case-media--macbook");
     })
     .map(function (img) {
       const figure = img.closest("figure");

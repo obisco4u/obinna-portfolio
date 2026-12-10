@@ -293,6 +293,146 @@
   margin: 0 0 clamp(1rem, 2vw, 1.5rem);
 }
 
+/* Chapters ----------------------------------------------------------------- */
+
+.case-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.case-chapter:first-child {
+  margin-top: 0;
+}
+
+.case-chapter__head {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34ch;
+  margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.case-chapter__label {
+  font-family: var(--font-display);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange-deep);
+}
+
+.case-chapter__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* MacBook Pro frame -------------------------------------------------------- */
+
+.case-media--macbook {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+
+.case-media--macbook figcaption {
+  text-align: center;
+}
+
+.macbook {
+  position: relative;
+  filter: drop-shadow(0 30px 45px rgba(23, 18, 10, 0.16));
+}
+
+.macbook__screen {
+  position: relative;
+  padding: clamp(8px, 1.1vw, 14px);
+  border-radius: clamp(10px, 1.3vw, 16px) clamp(10px, 1.3vw, 16px) 4px 4px;
+  background: linear-gradient(155deg, #3a3731 0%, #201e1a 45%, #121110 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.macbook__notch {
+  position: absolute;
+  top: clamp(8px, 1.1vw, 14px);
+  left: 50%;
+  z-index: 3;
+  width: clamp(72px, 9%, 108px);
+  height: clamp(12px, 1.4vw, 19px);
+  transform: translateX(-50%);
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(180deg, #0b0a09, #171614);
+  pointer-events: none;
+}
+
+.macbook__notch::after {
+  content: "";
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5f6b7a, #101418 70%);
+}
+
+.macbook__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 220px;
+  max-height: 620px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 3px;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 22, 18, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.macbook__viewport:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.case-flow .case-media--macbook img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: auto;
+}
+
+.macbook__base {
+  position: relative;
+  height: clamp(10px, 1.4vw, 16px);
+  margin-inline: clamp(-14px, -1.6vw, -6px);
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #e2ddd3 0%, #bdb7ab 55%, #989286 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.macbook__base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 17%;
+  height: 55%;
+  transform: translateX(-50%);
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(180deg, #948e82, #c9c4ba);
+}
+
 /* Closing CTA -------------------------------------------------------------- */
 
 .case-cta {
@@ -467,7 +607,7 @@
 /* Image lightbox ----------------------------------------------------------- */
 
 .case-hero__media img,
-.case-flow .case-media img {
+.case-flow .case-media:not(.case-media--macbook) img {
   cursor: zoom-in;
 }
 
