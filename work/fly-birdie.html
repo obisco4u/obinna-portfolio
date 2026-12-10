@@ -28,7 +28,7 @@
     <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/case-study.css?v=4" />
+    <link rel="stylesheet" href="../css/case-study.css?v=5" />
 
     <script>
       document.documentElement.classList.replace("no-js", "js");
@@ -147,7 +147,10 @@
           <h1 class="case-title reveal" id="case-title">Fly Birdie</h1>
 
           <figure class="case-hero__media reveal" style="--delay: 0.08s">
-            <img src="../assets/work/fly-birdie/cover.webp" alt="Fly Birdie Web 3 game flyer designs in a bold campaign style" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+            <picture>
+              <source media="(max-width: 640px)" srcset="../assets/work/fly-birdie/cover-mobile.webp" />
+              <img src="../assets/work/fly-birdie/cover.webp" alt="Fly Birdie Web 3 game flyer designs in a bold campaign style" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+            </picture>
           </figure>
 
           <div class="case-meta reveal">
@@ -191,20 +194,165 @@
       <section class="case-body" aria-label="Project media">
         <div class="container">
           <div class="case-flow">
-            <div class="case-pair">
-          <figure class="case-media reveal">
-            <img src="../assets/work/fly-birdie/1.webp" alt="Fly Birdie game flyer design" width="1200" height="675" loading="lazy" decoding="async" />
-          </figure>
-          <figure class="case-media reveal" style="--delay: 0.08s">
-            <img src="../assets/work/fly-birdie/2.webp" alt="Fly Birdie social media flyer" width="1200" height="675" loading="lazy" decoding="async" />
-          </figure>
-        </div>
             <div class="case-note reveal">
           <p class="case-note__label">My role</p>
           <p class="case-note__text">Campaign design &amp; art direction</p>
         </div>
+            <section class="case-chapter">
+          <div class="case-chapter__head reveal">
+            <p class="case-chapter__label">Section 01</p>
+            <h2 class="case-chapter__title">Visual Strategy</h2>
+          </div>
+          <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/visual-2.webp" alt="Fly Birdie visual strategy slide 2" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/visual-3.webp" alt="Fly Birdie visual strategy slide 3" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/visual-4.webp" alt="Fly Birdie visual strategy slide 4" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/visual-5.webp" alt="Fly Birdie visual strategy slide 5" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+        </section>
+            <div class="case-carousel reveal" role="group" aria-roledescription="carousel" aria-label="Flyer carousel">
+        <div class="case-carousel__track" tabindex="0">
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-7.webp" alt="Fly Birdie flyer design 7" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-10.webp" alt="Fly Birdie flyer design 10" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-2.webp" alt="Fly Birdie flyer design 2" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-3.webp" alt="Fly Birdie flyer design 3" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-9.webp" alt="Fly Birdie flyer design 9" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="case-carousel__bar">
+          <p class="case-carousel__count" aria-live="polite"><span data-carousel-index>1</span> / 5</p>
+          <div class="case-carousel__nav">
+            <button class="case-carousel__btn" type="button" data-carousel-prev aria-label="Previous image" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+            <button class="case-carousel__btn" type="button" data-carousel-next aria-label="Next image">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
             <figure class="case-media case-media--full reveal">
-            <img src="../assets/work/fly-birdie/3.webp" alt="Fly Birdie promotional graphic" width="1200" height="675" loading="lazy" decoding="async" />
+            <img src="../assets/work/fly-birdie/slide-6.webp" alt="Fly Birdie campaign slide 6" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+            <div class="case-carousel reveal" role="group" aria-roledescription="carousel" aria-label="Flyer series carousel">
+        <div class="case-carousel__track" tabindex="0">
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-7-days.webp" alt="Fly Birdie 7-day campaign flyer" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-25.webp" alt="Fly Birdie flyer design 25" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-24.webp" alt="Fly Birdie flyer design 24" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/flyer-23.webp" alt="Fly Birdie flyer design 23" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="case-carousel__bar">
+          <p class="case-carousel__count" aria-live="polite"><span data-carousel-index>1</span> / 4</p>
+          <div class="case-carousel__nav">
+            <button class="case-carousel__btn" type="button" data-carousel-prev aria-label="Previous image" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+            <button class="case-carousel__btn" type="button" data-carousel-next aria-label="Next image">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+            <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/slide-7.webp" alt="Fly Birdie campaign slide 7" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+            <div class="case-carousel reveal" role="group" aria-roledescription="carousel" aria-label="Countdown carousel">
+        <div class="case-carousel__track" tabindex="0">
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/day-12.webp" alt="Fly Birdie countdown flyer, day 12" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/day-13.webp" alt="Fly Birdie countdown flyer, day 13" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/day-14.webp" alt="Fly Birdie countdown flyer, day 14" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/day-15.webp" alt="Fly Birdie countdown flyer, day 15" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/day-16.webp" alt="Fly Birdie countdown flyer, day 16" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="case-carousel__bar">
+          <p class="case-carousel__count" aria-live="polite"><span data-carousel-index>1</span> / 5</p>
+          <div class="case-carousel__nav">
+            <button class="case-carousel__btn" type="button" data-carousel-prev aria-label="Previous image" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+            <button class="case-carousel__btn" type="button" data-carousel-next aria-label="Next image">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+            <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/slide-8.webp" alt="Fly Birdie campaign slide 8" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+            <div class="case-carousel reveal" role="group" aria-roledescription="carousel" aria-label="Game steps carousel">
+        <div class="case-carousel__track" tabindex="0">
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-7.webp" alt="Fly Birdie game steps illustration 7" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-8.webp" alt="Fly Birdie game steps illustration 8" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-9.webp" alt="Fly Birdie game steps illustration 9" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-10.webp" alt="Fly Birdie game steps illustration 10" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-11.webp" alt="Fly Birdie game steps illustration 11" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="case-media case-carousel__slide reveal">
+            <img src="../assets/work/fly-birdie/game-steps-12.webp" alt="Fly Birdie game steps illustration 12" width="1080" height="1080" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="case-carousel__bar">
+          <p class="case-carousel__count" aria-live="polite"><span data-carousel-index>1</span> / 6</p>
+          <div class="case-carousel__nav">
+            <button class="case-carousel__btn" type="button" data-carousel-prev aria-label="Previous image" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+            <button class="case-carousel__btn" type="button" data-carousel-next aria-label="Next image">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+            <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/slide-9.webp" alt="Fly Birdie campaign slide 9" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+            <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/slide-10.webp" alt="Fly Birdie campaign slide 10" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+            <figure class="case-media case-media--full reveal">
+            <img src="../assets/work/fly-birdie/slide-11.webp" alt="Fly Birdie campaign slide 11" width="1920" height="1080" loading="lazy" decoding="async" />
           </figure>
           </div>
         </div>
@@ -315,6 +463,6 @@
       </div>
     </footer>
 
-    <script src="../js/main.js" defer></script>
+    <script src="../js/main.js?v=3" defer></script>
   </body>
 </html>

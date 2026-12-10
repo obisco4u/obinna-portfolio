@@ -546,6 +546,87 @@
   }
 
   /* ---------------------------------------------------------------------
+     Case-study carousels
+     Native horizontal scroll-snap tracks with prev/next controls and a
+     position counter. Same-size slides keep the artwork uncropped.
+     --------------------------------------------------------------------- */
+  const carousels = document.querySelectorAll(".case-carousel");
+
+  carousels.forEach(function (carousel) {
+    const track = carousel.querySelector(".case-carousel__track");
+    const slides = track
+      ? Array.from(track.querySelectorAll(".case-carousel__slide"))
+      : [];
+    const prevBtn = carousel.querySelector("[data-carousel-prev]");
+    const nextBtn = carousel.querySelector("[data-carousel-next]");
+    const indexEl = carousel.querySelector("[data-carousel-index]");
+
+    if (!track || !slides.length || !prevBtn || !nextBtn || !indexEl) return;
+
+    let step = 1;
+    let ticking = false;
+
+    function measureCarousel() {
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      step = slides[0].getBoundingClientRect().width + gap || 1;
+    }
+
+    function updateCarousel() {
+      ticking = false;
+      const max = Math.max(track.scrollWidth - track.clientWidth, 0);
+      let index = Math.round(track.scrollLeft / step) + 1;
+      if (track.scrollLeft >= max - 2) index = slides.length;
+      index = Math.min(Math.max(index, 1), slides.length);
+
+      indexEl.textContent = String(index);
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = track.scrollLeft >= max - 2;
+    }
+
+    function requestCarouselUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateCarousel);
+    }
+
+    function moveCarousel(direction) {
+      track.scrollBy({
+        left: direction * step,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+
+    prevBtn.addEventListener("click", function () {
+      moveCarousel(-1);
+    });
+
+    nextBtn.addEventListener("click", function () {
+      moveCarousel(1);
+    });
+
+    track.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveCarousel(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveCarousel(1);
+      }
+    });
+
+    track.addEventListener("scroll", requestCarouselUpdate, { passive: true });
+
+    window.addEventListener("resize", function () {
+      measureCarousel();
+      requestCarouselUpdate();
+    });
+
+    measureCarousel();
+    updateCarousel();
+  });
+
+  /* ---------------------------------------------------------------------
      Case-study image lightbox
      Click or tap a case image to view it full size; click again to zoom
      to its natural size. Arrow keys browse, Escape closes.

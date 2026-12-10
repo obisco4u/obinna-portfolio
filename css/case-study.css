@@ -313,6 +313,110 @@
   margin-inline: auto;
 }
 
+/* Carousel ----------------------------------------------------------------- */
+
+.case-carousel {
+  min-width: 0;
+}
+
+.case-carousel__track {
+  display: flex;
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  padding-bottom: 0.35rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.case-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.case-carousel__track:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.case-carousel__slide {
+  flex: 0 0 clamp(230px, 30vw, 380px);
+  scroll-snap-align: start;
+}
+
+.case-carousel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.case-carousel__count {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-carousel__nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.case-carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.case-carousel__btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-carousel__btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.case-carousel__btn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.case-carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-carousel__track {
+    scroll-behavior: auto;
+  }
+}
+
 /* Chapters ----------------------------------------------------------------- */
 
 .case-chapter {
