@@ -566,6 +566,28 @@
     let step = 1;
     let ticking = false;
 
+    /* Slides are lazy-loaded images inside a horizontal track, so the browser
+       would not fetch a slide until it is scrolled into view -- leaving a gap
+       when the next button is pressed. Load the whole set shortly before the
+       carousel reaches the viewport. */
+    if ("IntersectionObserver" in window) {
+      const preloadSlides = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            slides.forEach(function (slide) {
+              const img = slide.querySelector("img");
+              if (img && img.loading !== "eager") img.loading = "eager";
+            });
+            preloadSlides.disconnect();
+          });
+        },
+        { rootMargin: "1000px 0px" }
+      );
+
+      preloadSlides.observe(carousel);
+    }
+
     function measureCarousel() {
       const styles = window.getComputedStyle(track);
       const gap = parseFloat(styles.columnGap || styles.gap) || 0;
