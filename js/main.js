@@ -546,39 +546,32 @@
   }
 
   /* ---------------------------------------------------------------------
-     Case-study carousels
-     Native horizontal scroll-snap tracks with prev/next controls and a
-     position counter. Same-size slides keep the artwork uncropped.
+     Case-study carousels (Bootstrap)
+     Bootstrap handles slides, controls and indicators. Slides are lazy
+     images that sit inside hidden carousel items, so preload the set just
+     before the carousel reaches the viewport to keep transitions blank-free.
      --------------------------------------------------------------------- */
   const carousels = document.querySelectorAll(".case-carousel");
 
   carousels.forEach(function (carousel) {
-    const track = carousel.querySelector(".case-carousel__track");
-    const slides = track
-      ? Array.from(track.querySelectorAll(".case-carousel__slide"))
-      : [];
-    const prevBtn = carousel.querySelector("[data-carousel-prev]");
-    const nextBtn = carousel.querySelector("[data-carousel-next]");
-    const indexEl = carousel.querySelector("[data-carousel-index]");
+    const images = Array.from(
+      carousel.querySelectorAll(".carousel-item img")
+    );
 
-    if (!track || !slides.length || !prevBtn || !nextBtn || !indexEl) return;
+    if (!images.length) return;
 
-    let step = 1;
-    let ticking = false;
+    function loadSlides() {
+      images.forEach(function (img) {
+        if (img.loading !== "eager") img.loading = "eager";
+      });
+    }
 
-    /* Slides are lazy-loaded images inside a horizontal track, so the browser
-       would not fetch a slide until it is scrolled into view -- leaving a gap
-       when the next button is pressed. Load the whole set shortly before the
-       carousel reaches the viewport. */
     if ("IntersectionObserver" in window) {
       const preloadSlides = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
-            slides.forEach(function (slide) {
-              const img = slide.querySelector("img");
-              if (img && img.loading !== "eager") img.loading = "eager";
-            });
+            loadSlides();
             preloadSlides.disconnect();
           });
         },
@@ -586,66 +579,26 @@
       );
 
       preloadSlides.observe(carousel);
+    } else {
+      loadSlides();
     }
 
-    function measureCarousel() {
-      const styles = window.getComputedStyle(track);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-      step = slides[0].getBoundingClientRect().width + gap || 1;
-    }
+    /* Bootstrap's carousel has no keyboard shortcuts of its own; map the
+       arrow keys while the carousel or one of its controls has focus. */
+    carousel.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (!window.bootstrap) return;
 
-    function updateCarousel() {
-      ticking = false;
-      const max = Math.max(track.scrollWidth - track.clientWidth, 0);
-      let index = Math.round(track.scrollLeft / step) + 1;
-      if (track.scrollLeft >= max - 2) index = slides.length;
-      index = Math.min(Math.max(index, 1), slides.length);
+      const instance =
+        window.bootstrap.Carousel.getOrCreateInstance(carousel);
+      event.preventDefault();
 
-      indexEl.textContent = String(index);
-      prevBtn.disabled = track.scrollLeft <= 2;
-      nextBtn.disabled = track.scrollLeft >= max - 2;
-    }
-
-    function requestCarouselUpdate() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateCarousel);
-    }
-
-    function moveCarousel(direction) {
-      track.scrollBy({
-        left: direction * step,
-        behavior: reduceMotion.matches ? "auto" : "smooth",
-      });
-    }
-
-    prevBtn.addEventListener("click", function () {
-      moveCarousel(-1);
-    });
-
-    nextBtn.addEventListener("click", function () {
-      moveCarousel(1);
-    });
-
-    track.addEventListener("keydown", function (event) {
       if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        moveCarousel(-1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        moveCarousel(1);
+        instance.prev();
+      } else {
+        instance.next();
       }
     });
-
-    track.addEventListener("scroll", requestCarouselUpdate, { passive: true });
-
-    window.addEventListener("resize", function () {
-      measureCarousel();
-      requestCarouselUpdate();
-    });
-
-    measureCarousel();
-    updateCarousel();
   });
 
   /* ---------------------------------------------------------------------

@@ -313,88 +313,73 @@
   margin-inline: auto;
 }
 
-/* Carousel ----------------------------------------------------------------- */
+/* Bootstrap carousel --------------------------------------------------------
+   Bootstrap 5 supplies the structure and behaviour (see css/vendor/), themed
+   here to the site's paper-and-ink palette. One full-size, uncropped image per
+   slide, with circular prev/next controls and dot indicators below.
+   ------------------------------------------------------------------------- */
 
 .case-carousel {
-  --carousel-gap: clamp(0.8rem, 1.6vw, 1.25rem);
-  --carousel-peek: clamp(48px, 7vw, 120px);
   min-width: 0;
 }
 
-.case-carousel__track {
-  display: flex;
-  gap: var(--carousel-gap);
-  padding-bottom: 0.35rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-inline: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.case-carousel__track::-webkit-scrollbar {
-  display: none;
-}
-
-.case-carousel__track:focus-visible {
+.case-carousel:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 4px;
   border-radius: var(--radius-md);
 }
 
-.case-carousel__slide {
-  flex: 0 0 calc(100% - var(--carousel-peek));
-  scroll-snap-align: start;
+.case-carousel .carousel-item {
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Lets the final slide align to the left edge instead of clamping mid-slide. */
-.case-carousel__track::after {
-  content: "";
-  flex: 0 0 calc(var(--carousel-peek) - var(--carousel-gap));
+.case-carousel .carousel-item .case-media {
+  margin: 0;
 }
 
-.case-carousel__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.9rem;
-}
-
-.case-carousel__count {
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.case-carousel__nav {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.case-carousel__btn {
-  display: grid;
-  place-items: center;
+.case-carousel .carousel-control-prev,
+.case-carousel .carousel-control-next {
+  top: 50%;
+  bottom: auto;
   width: 44px;
   height: 44px;
-  padding: 0;
+  margin-top: -22px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: var(--paper);
   color: var(--ink);
-  cursor: pointer;
+  opacity: 1;
+  box-shadow: var(--shadow-1);
   transition:
     background-color 0.2s var(--ease),
-    color 0.2s var(--ease),
-    opacity 0.2s var(--ease);
+    color 0.2s var(--ease);
 }
 
-.case-carousel__btn svg {
+.case-carousel .carousel-control-prev {
+  left: clamp(0.6rem, 1.6vw, 1rem);
+}
+
+.case-carousel .carousel-control-next {
+  right: clamp(0.6rem, 1.6vw, 1rem);
+}
+
+.case-carousel .carousel-control-prev:hover,
+.case-carousel .carousel-control-next:hover,
+.case-carousel .carousel-control-prev:focus,
+.case-carousel .carousel-control-next:focus {
+  background: var(--ink);
+  color: var(--cream);
+  opacity: 1;
+}
+
+.case-carousel .carousel-control-prev:focus-visible,
+.case-carousel .carousel-control-next:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.case-carousel__icon {
   width: 17px;
   height: 17px;
   fill: none;
@@ -404,24 +389,47 @@
   stroke-linejoin: round;
 }
 
-.case-carousel__btn:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--cream);
+.case-carousel .carousel-indicators {
+  position: static;
+  justify-content: center;
+  margin: 0.85rem 0 0;
+  padding: 0;
 }
 
-.case-carousel__btn:focus-visible {
+.case-carousel .carousel-indicators [data-bs-target] {
+  box-sizing: content-box;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ink);
+  background-clip: content-box;
+  opacity: 0.25;
+  transition:
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.case-carousel .carousel-indicators [data-bs-target]:hover {
+  opacity: 0.55;
+}
+
+.case-carousel .carousel-indicators [data-bs-target].active {
+  background-color: var(--orange);
+  opacity: 1;
+}
+
+.case-carousel .carousel-indicators [data-bs-target]:focus-visible {
   outline: 2px solid var(--orange);
-  outline-offset: 3px;
-}
-
-.case-carousel__btn:disabled {
-  opacity: 0.35;
-  cursor: default;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-carousel__track {
-    scroll-behavior: auto;
+  .case-carousel .carousel-item {
+    transition: none;
   }
 }
 
