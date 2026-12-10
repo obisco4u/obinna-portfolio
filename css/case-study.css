@@ -288,9 +288,29 @@
   columns: 2;
 }
 
+/* Two-up grid that keeps same-size artwork paired on one row. */
+.case-wall.case-wall--pairs {
+  --wall-gap: clamp(0.75rem, 2vw, 1.5rem);
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wall-gap);
+  align-items: start;
+}
+
 .case-wall .case-media {
   break-inside: avoid;
   margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+}
+
+.case-wall--pairs .case-media {
+  margin: 0;
+}
+
+.case-wall--pairs .case-media--solo {
+  grid-column: 1 / -1;
+  width: calc(50% - var(--wall-gap) / 2);
+  margin-inline: auto;
 }
 
 /* Chapters ----------------------------------------------------------------- */
