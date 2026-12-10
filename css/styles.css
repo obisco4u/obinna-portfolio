@@ -952,17 +952,6 @@ textarea {
   pointer-events: none;
 }
 
-.poster__checker {
-  position: absolute;
-  top: 9%;
-  right: 7%;
-  z-index: 3;
-  width: 66px;
-  height: 44px;
-  background: conic-gradient(var(--orange) 25%, transparent 0 50%, var(--orange) 0 75%, transparent 0) 0 0 / 22px 22px;
-  border: 1px solid var(--ink);
-}
-
 .poster__side {
   position: absolute;
   top: 0.8rem;
@@ -2803,12 +2792,6 @@ textarea {
 
   .hero-stage {
     width: min(100%, 320px);
-  }
-
-  .poster__checker {
-    width: 55px;
-    height: 37px;
-    background-size: 18px 18px;
   }
 
   .hero-badge {
