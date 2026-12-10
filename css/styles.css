@@ -1137,7 +1137,7 @@ textarea {
 /* Each project is one full-width card that sticks under the header
    while the next card slides over it; JS scales the covered card
    down to 0.8 (the Portavia stacking effect). */
-.work-card:not(.work-card--wide) {
+.work-grid > .work-card:not(.work-card--wide) {
   position: sticky;
   top: calc(var(--header-h) + 1rem);
   background: var(--bone);
@@ -1147,7 +1147,7 @@ textarea {
 @media (min-width: 681px) {
   /* Cap media height to the viewport so a stuck card (media + meta)
      always fits fully below the header, even on short windows. */
-  .work-card:not(.work-card--wide) .work-card__media {
+  .work-grid > .work-card:not(.work-card--wide) .work-card__media {
     aspect-ratio: auto;
     height: clamp(300px, calc(100vh - var(--header-h) - 6.5rem), 700px);
     height: clamp(300px, calc(100dvh - var(--header-h) - 6.5rem), 700px);
@@ -1195,7 +1195,7 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-card:not(.work-card--wide) {
+  .work-grid > .work-card:not(.work-card--wide) {
     position: static;
     scale: none !important;
   }

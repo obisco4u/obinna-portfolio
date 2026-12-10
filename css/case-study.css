@@ -530,10 +530,29 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
 }
 
 .case-more__grid .work-card {
   grid-column: auto;
+}
+
+/* Let the thumbnail frame take the cover's own aspect ratio instead of the
+   homepage 4:3 crop, so nothing is cut off in the More projects row. */
+.case-more__grid .work-card {
+  position: static;
+  background: transparent;
+  transform-origin: initial;
+}
+
+.case-more__grid .work-card__media {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.case-more__grid .work-card__media img {
+  height: auto;
+  object-fit: contain;
 }
 
 /* Responsive --------------------------------------------------------------- */
