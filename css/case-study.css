@@ -367,8 +367,11 @@
 .case-carousel .carousel-control-prev:hover,
 .case-carousel .carousel-control-next:hover,
 .case-carousel .carousel-control-prev:focus,
-.case-carousel .carousel-control-next:focus {
-  background: var(--ink);
+.case-carousel .carousel-control-next:focus,
+.case-carousel .carousel-control-prev:active,
+.case-carousel .carousel-control-next:active {
+  background: var(--orange);
+  border-color: var(--orange);
   color: var(--cream);
   opacity: 1;
 }
