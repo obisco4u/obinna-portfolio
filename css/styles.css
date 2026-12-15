@@ -1133,6 +1133,18 @@ textarea {
   transform-origin: top center;
 }
 
+@media (hover: none), (pointer: coarse) {
+  /* Keep the sticky stack, but drop the scroll-linked JS scaling on touch
+     devices. Per-frame scale writes during momentum scroll were causing the
+     stutter; the static sticky stack still gives the intended card-over-card
+     feel without fighting the gesture. */
+  .work-grid > .work-card:not(.work-card--wide) {
+    transform: none !important;
+    scale: 1 !important;
+    will-change: auto !important;
+  }
+}
+
 @media (min-width: 681px) {
   /* Cap media height to the viewport so a stuck card (media + meta)
      always fits fully below the header, even on short windows. */
@@ -1277,6 +1289,22 @@ textarea {
     color 0.3s var(--ease),
     border-color 0.3s var(--ease),
     transform 0.35s var(--ease-spring);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-card__tag,
+  .work-card__arrow {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .work-card__tag {
+    background: rgba(250, 246, 236, 0.94);
+  }
+
+  .work-card__arrow {
+    background: rgba(250, 246, 236, 0.94);
+  }
 }
 
 .work-card__arrow svg {

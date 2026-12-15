@@ -437,18 +437,24 @@
      - No layout reads per frame. Natural card positions are cached
        (grid top + layout heights, both immune to sticky/scale shifts)
        and re-measured only on load/fonts/resize.
-     - Scale maps 1:1 to scroll position — applied on the compositor
+     - Scale maps 1:1 to scroll position - applied on the compositor
        via the CSS `scale` property, with no smoothing lag trailing
        the finger and no writes when a card's value is unchanged.
      - The frame loop only runs while the section is near the viewport.
+     - Scroll-linked scaling is desktop/pointer-only. On touch devices the
+       sticky stack remains, but per-frame JS writes during momentum scroll
+       are skipped to keep scrolling fluid.
      --------------------------------------------------------------------- */
   const stackCards = Array.from(
     document.querySelectorAll(".work-grid > .work-card:not(.work-card--wide)")
   );
   const stackBanner = document.querySelector(".work-card--wide");
   const stackGrid = document.querySelector(".work-grid");
+  const allowStackMotion =
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    window.matchMedia("(min-width: 681px)").matches;
 
-  if (stackCards.length && stackGrid && !reduceMotion.matches) {
+  if (stackCards.length && stackGrid && !reduceMotion.matches && allowStackMotion) {
     let stickyTop = 100;
     let viewportH = window.innerHeight;
     let stackTicking = false;
