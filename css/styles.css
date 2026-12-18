@@ -40,6 +40,8 @@
    -------------------------------------------------------------------------- */
 
 :root {
+  color-scheme: light;
+
   --bone: #f2ece0;
   --paper: #faf6ec;
   --ink: #16140f;
@@ -54,6 +56,32 @@
   --sage: #c6cfb4;
   --cream: #f4eedf;
 
+  /* Fixed surfaces that stay dark in both themes */
+  --panel: #16140f;
+  --on-panel: #f4eedf;
+
+  /* Text / icons sitting on orange or butter fills */
+  --on-accent: #16140f;
+
+  /* Inverted blocks (hover states, ghost-button hover) */
+  --invert-bg: var(--ink);
+  --invert-fg: var(--cream);
+  --invert-muted: rgba(244, 238, 223, 0.68);
+  --invert-border: rgba(244, 238, 223, 0.28);
+  --invert-subtle: rgba(244, 238, 223, 0.82);
+  --invert-accent: var(--orange);
+
+  /* Chips floating over project imagery */
+  --chip-bg: rgba(250, 246, 236, 0.82);
+  --chip-bg-strong: rgba(250, 246, 236, 0.94);
+  --chip-arrow-bg: rgba(250, 246, 236, 0.74);
+  --chip-border: rgba(255, 255, 255, 0.6);
+  --chip-arrow-border: rgba(255, 255, 255, 0.55);
+  --chip-inset: rgba(255, 255, 255, 0.55);
+  --chip-fg: var(--ink-2);
+
+  --success: #2e6b3f;
+
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -64,6 +92,10 @@
 
   --glass: rgba(250, 246, 236, 0.72);
   --glass-strong: rgba(250, 246, 236, 0.88);
+  --control-bg: rgba(250, 246, 236, 0.58);
+  --control-inset: rgba(255, 255, 255, 0.7);
+  --header-inset: rgba(255, 255, 255, 0.55);
+  --pill-bg: rgba(250, 246, 236, 0.5);
   --radius-sm: 14px;
   --radius-md: 20px;
   --radius-lg: 28px;
@@ -187,8 +219,9 @@ textarea {
   align-items: center;
   min-height: 44px;
   padding: 0.7rem 1.1rem;
-  background: var(--ink);
-  color: var(--cream);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--on-panel);
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 999px;
@@ -362,7 +395,7 @@ textarea {
 
 .btn--solid:hover {
   background: linear-gradient(180deg, #ef6a3f, var(--orange) 75%);
-  color: var(--ink);
+  color: var(--on-accent);
   border-color: var(--orange-deep);
   transform: translateY(-2px);
   box-shadow:
@@ -371,20 +404,20 @@ textarea {
 }
 
 .btn--ghost {
-  background: rgba(250, 246, 236, 0.58);
+  background: var(--control-bg);
   border-color: var(--line-strong);
   color: var(--ink);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 0 var(--control-inset) inset,
     var(--shadow-1);
 }
 
 .btn--ghost:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream);
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
+  color: var(--invert-fg);
   transform: translateY(-2px);
   box-shadow: var(--shadow-2);
 }
@@ -482,7 +515,7 @@ textarea {
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 1px 0 var(--header-inset) inset,
     var(--shadow-1);
 }
 
@@ -542,6 +575,59 @@ textarea {
   gap: 0.75rem;
 }
 
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--control-bg);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--control-inset) inset;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.3s var(--ease-spring);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.45s var(--ease-spring),
+    opacity 0.25s var(--ease);
+}
+
+.theme-toggle .theme-toggle__sun {
+  display: none;
+}
+
+.theme-toggle .theme-toggle__moon {
+  display: block;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;
@@ -549,10 +635,10 @@ textarea {
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgba(250, 246, 236, 0.58);
+  background: var(--control-bg);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  box-shadow: 0 1px 0 var(--control-inset) inset;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -573,12 +659,12 @@ textarea {
 }
 
 .menu-toggle:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
 }
 
 .menu-toggle:hover span {
-  background: var(--cream);
+  background: var(--invert-fg);
 }
 
 .menu-toggle:hover span:first-child {
@@ -600,8 +686,8 @@ textarea {
   background:
     radial-gradient(600px 400px at 100% 0%, rgba(231, 84, 42, 0.18), transparent 65%),
     radial-gradient(500px 360px at 0% 100%, rgba(34, 51, 204, 0.16), transparent 70%),
-    var(--ink);
-  color: var(--cream);
+    var(--panel);
+  color: var(--on-panel);
   transform: translateY(-102%);
   visibility: hidden;
   transition:
@@ -875,8 +961,9 @@ textarea {
   flex-direction: column;
   height: 100%;
   padding: 1.4rem;
-  background: linear-gradient(180deg, #fdfaf3, var(--paper));
-  border: 1px solid var(--line);
+  color: #16140f;
+  background: linear-gradient(180deg, #fdfaf3, #faf6ec);
+  border: 1px solid rgba(22, 20, 15, 0.16);
   border-radius: var(--radius-lg);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
@@ -909,7 +996,7 @@ textarea {
 
 .poster__top {
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(22, 20, 15, 0.14);
 }
 
 .poster__art {
@@ -971,7 +1058,7 @@ textarea {
 .poster__bottom {
   align-items: flex-end;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(22, 20, 15, 0.14);
 }
 
 .poster__name {
@@ -1021,7 +1108,7 @@ textarea {
 }
 
 .hero-badge text {
-  fill: var(--ink);
+  fill: var(--on-accent);
   font-family: var(--font-display);
   font-size: 9.6px;
   font-weight: 600;
@@ -1033,7 +1120,7 @@ textarea {
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--on-accent);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1046,6 +1133,7 @@ textarea {
   z-index: 5;
   padding: 0.65rem 1rem;
   background: var(--orange);
+  color: var(--on-accent);
   border: 1px solid rgba(22, 20, 15, 0.2);
   border-radius: 12px;
   box-shadow: var(--shadow-1);
@@ -1256,17 +1344,17 @@ textarea {
   left: 0.9rem;
   z-index: 2;
   padding: 0.36rem 0.72rem;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--chip-border);
   border-radius: 999px;
-  background: rgba(250, 246, 236, 0.82);
+  background: var(--chip-bg);
   -webkit-backdrop-filter: blur(10px) saturate(150%);
   backdrop-filter: blur(10px) saturate(150%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, var(--shadow-1);
+  box-shadow: 0 1px 0 var(--chip-inset) inset, var(--shadow-1);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--chip-fg);
 }
 
 .work-card__arrow {
@@ -1278,12 +1366,13 @@ textarea {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--chip-arrow-border);
   border-radius: 50%;
-  background: rgba(250, 246, 236, 0.74);
+  background: var(--chip-arrow-bg);
+  color: var(--ink);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   backdrop-filter: blur(12px) saturate(150%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, var(--shadow-1);
+  box-shadow: 0 1px 0 var(--chip-inset) inset, var(--shadow-1);
   transition:
     background-color 0.3s var(--ease),
     color 0.3s var(--ease),
@@ -1299,11 +1388,11 @@ textarea {
   }
 
   .work-card__tag {
-    background: rgba(250, 246, 236, 0.94);
+    background: var(--chip-bg-strong);
   }
 
   .work-card__arrow {
-    background: rgba(250, 246, 236, 0.94);
+    background: var(--chip-bg-strong);
   }
 }
 
@@ -1326,6 +1415,7 @@ textarea {
 .work-card__media:focus-visible .work-card__arrow {
   background: var(--orange);
   border-color: rgba(184, 58, 18, 0.5);
+  color: var(--on-accent);
   transform: translate(2px, -2px);
 }
 
@@ -1387,8 +1477,8 @@ textarea {
   justify-content: flex-end;
   gap: 0.4rem;
   padding: clamp(1.1rem, 2.4vw, 1.7rem);
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--panel);
+  color: var(--on-panel);
   text-align: left;
 }
 
@@ -1436,7 +1526,7 @@ textarea {
 .work-card__media--more:focus-visible .work-card__arrow {
   border-color: var(--orange);
   background: var(--orange);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .work-card__more-meta {
@@ -1500,8 +1590,8 @@ textarea {
   flex-direction: column;
   aspect-ratio: 4 / 5;
   padding: clamp(1.1rem, 2vw, 1.5rem);
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--panel);
+  color: var(--on-panel);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-lg);
   box-shadow:
@@ -1588,8 +1678,8 @@ textarea {
   z-index: 2;
   padding: 0.5rem 0.7rem;
   background: var(--butter);
-  color: var(--ink);
-  border: 1px solid var(--ink);
+  color: var(--on-accent);
+  border: 1px solid var(--on-accent);
   font-family: var(--font-display);
   font-size: 0.62rem;
   font-weight: 700;
@@ -1816,7 +1906,7 @@ textarea {
   border: 1px solid rgba(22, 20, 15, 0.16);
   border-radius: 12px;
   background: var(--brand);
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-size: 1.02rem;
   font-weight: 700;
@@ -1950,23 +2040,23 @@ textarea {
 }
 
 .service:hover {
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--invert-bg);
+  color: var(--invert-fg);
   transform: translateY(-4px);
   box-shadow: var(--shadow-2);
 }
 
 .service:hover .service__num {
-  color: var(--orange);
+  color: var(--invert-accent);
 }
 
 .service:hover p {
-  color: rgba(244, 238, 223, 0.68);
+  color: var(--invert-muted);
 }
 
 .service:hover .service__tags li {
-  border-color: rgba(244, 238, 223, 0.28);
-  color: rgba(244, 238, 223, 0.82);
+  border-color: var(--invert-border);
+  color: var(--invert-subtle);
 }
 
 /* --------------------------------------------------------------------------
@@ -1980,8 +2070,8 @@ textarea {
   background:
     radial-gradient(720px 420px at 84% 0%, rgba(231, 84, 42, 0.16), transparent 68%),
     radial-gradient(640px 420px at 0% 100%, rgba(34, 51, 204, 0.12), transparent 70%),
-    var(--ink);
-  color: var(--cream);
+    var(--panel);
+  color: var(--on-panel);
 }
 
 .principles::before {
@@ -2290,7 +2380,7 @@ textarea {
   padding: 0.42rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(250, 246, 236, 0.5);
+  background: var(--pill-bg);
   font-size: 0.76rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -2306,9 +2396,9 @@ textarea {
 }
 
 .socials a:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream);
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
+  color: var(--invert-fg);
 }
 
 .socials a:hover span {
@@ -2450,7 +2540,7 @@ textarea {
 }
 
 .form-status.is-success {
-  color: #2e6b3f;
+  color: var(--success);
 }
 
 /* --------------------------------------------------------------------------
@@ -2462,8 +2552,8 @@ textarea {
   background:
     radial-gradient(760px 420px at 0% 0%, rgba(231, 84, 42, 0.12), transparent 68%),
     radial-gradient(700px 420px at 100% 10%, rgba(34, 51, 204, 0.12), transparent 70%),
-    var(--ink);
-  color: var(--cream);
+    var(--panel);
+  color: var(--on-panel);
 }
 
 .footer__top {
@@ -2954,12 +3044,264 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
+   Dark theme
+   Applied by js/theme.js: follows the OS setting until the visitor chooses
+   a theme with the header toggle (stored locally). Tokens are re-pointed
+   here; component overrides below only replace colours that are hard-coded
+   as warm paper/ink in the light theme.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bone: #12100d;
+  --paper: #1a1713;
+  --ink: #f4eee2;
+  --ink-2: #d2cbbf;
+  --muted: #9a9285;
+  --line: rgba(244, 238, 223, 0.14);
+  --line-strong: rgba(244, 238, 223, 0.3);
+  --orange: #ef6438;
+  --orange-deep: #ff8a61;
+  --blue: #6b7cff;
+  --butter: #f2c452;
+  --sage: #c6cfb4;
+  --cream: #f4eedf;
+
+  --panel: #0c0a08;
+  --on-panel: #f4eedf;
+  --on-accent: #16140f;
+
+  --invert-bg: #f4eee2;
+  --invert-fg: #16140f;
+  --invert-muted: rgba(22, 20, 15, 0.68);
+  --invert-border: rgba(22, 20, 15, 0.26);
+  --invert-subtle: rgba(22, 20, 15, 0.82);
+  --invert-accent: #b83a12;
+
+  --chip-bg: rgba(18, 16, 13, 0.78);
+  --chip-bg-strong: rgba(18, 16, 13, 0.94);
+  --chip-arrow-bg: rgba(18, 16, 13, 0.74);
+  --chip-border: rgba(244, 238, 223, 0.18);
+  --chip-arrow-border: rgba(244, 238, 223, 0.24);
+  --chip-inset: rgba(255, 255, 255, 0.08);
+  --chip-fg: #ece6da;
+
+  --success: #7ed6a3;
+
+  --glass: rgba(19, 17, 14, 0.72);
+  --glass-strong: rgba(19, 17, 14, 0.9);
+  --control-bg: rgba(244, 238, 223, 0.06);
+  --control-inset: rgba(255, 255, 255, 0.07);
+  --header-inset: rgba(255, 255, 255, 0.07);
+  --pill-bg: rgba(244, 238, 223, 0.05);
+
+  --shadow-1:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 30px -18px rgba(0, 0, 0, 0.75);
+  --shadow-2:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 34px 64px -28px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgba(239, 100, 56, 0.16), transparent 62%),
+    radial-gradient(900px 560px at -10% 18%, rgba(107, 124, 255, 0.09), transparent 66%),
+    var(--bone);
+}
+
+:root[data-theme="dark"] ::selection {
+  color: var(--on-accent);
+}
+
+:root[data-theme="dark"] .grain {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+/* Theme toggle */
+
+:root[data-theme="dark"] .theme-toggle .theme-toggle__sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-toggle__moon {
+  display: none;
+}
+
+/* Header + nav */
+
+:root[data-theme="dark"] .nav a:hover,
+:root[data-theme="dark"] .nav a.is-active {
+  background: rgba(244, 238, 223, 0.08);
+}
+
+:root[data-theme="dark"] .nav a:active {
+  background: rgba(244, 238, 223, 0.12);
+}
+
+:root[data-theme="dark"] .btn--solid {
+  background: linear-gradient(180deg, #fbf7ee, #e7dfd0 75%);
+  color: #16140f;
+  border-color: rgba(244, 238, 223, 0.82);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 10px 22px -14px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-theme="dark"] .btn--solid:hover {
+  background: linear-gradient(180deg, #f47c50, var(--orange) 75%);
+  color: var(--on-accent);
+  border-color: var(--orange);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 14px 26px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* Hero */
+
+:root[data-theme="dark"] .hero__wash {
+  background:
+    radial-gradient(ellipse 58% 58% at 84% 0%, rgba(239, 100, 56, 0.22), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 64% 58%, rgba(107, 124, 255, 0.12), transparent 70%),
+    radial-gradient(rgba(244, 238, 223, 0.1) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    26px 26px;
+}
+
+:root[data-theme="dark"] .hero__facts {
+  background: rgba(27, 24, 20, 0.6);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    var(--shadow-1);
+}
+
+:root[data-theme="dark"] .hero-poster {
+  border-color: rgba(22, 20, 15, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 30px 70px -28px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme="dark"] .hero-poster:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 44px 90px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* Marquee */
+
+:root[data-theme="dark"] .marquee {
+  background: rgba(26, 23, 19, 0.6);
+}
+
+/* Tools */
+
+:root[data-theme="dark"] .tools .container {
+  background: linear-gradient(180deg, rgba(27, 24, 20, 0.94), rgba(23, 20, 16, 0.86));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    var(--shadow-1);
+}
+
+:root[data-theme="dark"] .tool {
+  background: rgba(244, 238, 223, 0.045);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+:root[data-theme="dark"] .tool:hover {
+  background: rgba(244, 238, 223, 0.085);
+  box-shadow: var(--shadow-2);
+}
+
+/* Services */
+
+:root[data-theme="dark"] .service {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    var(--shadow-1);
+}
+
+:root[data-theme="dark"] .service:hover {
+  box-shadow: var(--shadow-2);
+}
+
+/* Process */
+
+:root[data-theme="dark"] .step__num {
+  background: rgba(27, 24, 20, 0.76);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    var(--shadow-1);
+}
+
+:root[data-theme="dark"] .step:hover .step__num {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-1);
+}
+
+/* Contact */
+
+:root[data-theme="dark"] .copy-btn {
+  background: rgba(244, 238, 223, 0.06);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+}
+
+:root[data-theme="dark"] .copy-btn:hover {
+  background: rgba(244, 238, 223, 0.12);
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .contact-form {
+  background: rgba(26, 23, 19, 0.78);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    var(--shadow-2);
+}
+
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+:root[data-theme="dark"] .field input:focus,
+:root[data-theme="dark"] .field select:focus,
+:root[data-theme="dark"] .field textarea:focus {
+  background-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(239, 100, 56, 0.24);
+}
+
+:root[data-theme="dark"] .field input[aria-invalid="true"],
+:root[data-theme="dark"] .field select[aria-invalid="true"],
+:root[data-theme="dark"] .field textarea[aria-invalid="true"] {
+  background-color: rgba(239, 100, 56, 0.12);
+  box-shadow: 0 0 0 3px rgba(239, 100, 56, 0.18);
+}
+
+/* Toast */
+
+:root[data-theme="dark"] .toast {
+  background: rgba(30, 26, 21, 0.94);
+  border-color: rgba(244, 238, 223, 0.16);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
    Reduced transparency
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-transparency: reduce) {
   .site-header.is-scrolled .header-inner,
   .btn--ghost,
+  .theme-toggle,
   .menu-toggle,
   .hero__facts,
   .marquee,
@@ -2987,8 +3329,12 @@ textarea {
     background-color: var(--paper);
   }
 
+  .theme-toggle {
+    background-color: var(--paper);
+  }
+
   .toast {
-    background-color: var(--ink);
+    background-color: var(--panel);
   }
 }
 

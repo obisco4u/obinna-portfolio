@@ -862,7 +862,7 @@ body.lightbox-open {
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
   background: rgba(250, 246, 236, 0.92);
-  color: var(--ink);
+  color: var(--on-accent);
   box-shadow: var(--shadow-1);
   cursor: pointer;
   transition:
@@ -956,6 +956,21 @@ body.lightbox-open {
     padding-inline: 4rem;
     font-size: 0.78rem;
   }
+}
+
+/* Dark theme tweaks for case-study-only chrome ----------------------------- */
+
+:root[data-theme="dark"] .case-carousel .carousel-control-prev:hover,
+:root[data-theme="dark"] .case-carousel .carousel-control-next:hover,
+:root[data-theme="dark"] .case-carousel .carousel-control-prev:focus,
+:root[data-theme="dark"] .case-carousel .carousel-control-next:focus,
+:root[data-theme="dark"] .case-carousel .carousel-control-prev:active,
+:root[data-theme="dark"] .case-carousel .carousel-control-next:active {
+  color: var(--on-accent);
+}
+
+:root[data-theme="dark"] .macbook__viewport {
+  scrollbar-color: rgba(244, 238, 223, 0.28) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
