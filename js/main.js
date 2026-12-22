@@ -560,6 +560,18 @@
   const carousels = document.querySelectorAll(".case-carousel");
 
   carousels.forEach(function (carousel) {
+    /* Create the Bootstrap instance up front so its touch/pointer swipe
+       helper is attached immediately. Keyboard handling stays with the
+       arrow-key listener below to avoid duplicate bindings. */
+    if (window.bootstrap && window.bootstrap.Carousel) {
+      window.bootstrap.Carousel.getOrCreateInstance(carousel, {
+        ride: false,
+        interval: false,
+        keyboard: false,
+        touch: true,
+      });
+    }
+
     const images = Array.from(
       carousel.querySelectorAll(".carousel-item img")
     );
