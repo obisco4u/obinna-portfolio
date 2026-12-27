@@ -2679,6 +2679,100 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
+   Floating back-to-top
+   Hidden until the visitor has scrolled past the hero; js/back-to-top.js
+   toggles .is-visible and also hides it while the footer's own back-to-top
+   link is on screen, so the two controls never overlap.
+   -------------------------------------------------------------------------- */
+
+.back-to-top {
+  position: fixed;
+  right: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--invert-border);
+  border-radius: 50%;
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 12px 28px -12px rgba(22, 20, 15, 0.55);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.35s var(--ease-spring),
+    visibility 0s linear 0.35s,
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.35s var(--ease-spring),
+    visibility 0s,
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s var(--ease);
+}
+
+.back-to-top.is-visible:hover,
+.back-to-top.is-visible:focus-visible {
+  background: var(--orange);
+  border-color: var(--orange-deep);
+  color: var(--on-accent);
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 16px 30px -14px rgba(184, 58, 18, 0.6);
+}
+
+.back-to-top.is-visible:hover svg,
+.back-to-top.is-visible:focus-visible svg {
+  transform: translateY(-2px);
+}
+
+.back-to-top.is-visible:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 420px) {
+  .back-to-top {
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* --------------------------------------------------------------------------
    Reveal animations
    -------------------------------------------------------------------------- */
 
@@ -3294,6 +3388,12 @@ textarea {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
 }
 
+:root[data-theme="dark"] .back-to-top {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 14px 32px -12px rgba(0, 0, 0, 0.7);
+}
+
 /* --------------------------------------------------------------------------
    Reduced transparency
    -------------------------------------------------------------------------- */
@@ -3363,5 +3463,9 @@ textarea {
   .marquee__track,
   .hero-badge svg:first-child {
     animation: none;
+  }
+
+  .back-to-top {
+    transition-delay: 0s !important;
   }
 }

@@ -416,7 +416,13 @@
 
       event.preventDefault();
       const behavior = reduceMotion.matches ? "auto" : "smooth";
-      target.scrollIntoView({ behavior: behavior, block: "start" });
+
+      // #top is the fixed header, so scrollIntoView() would be a no-op.
+      if (targetId === "#top") {
+        window.scrollTo({ top: 0, behavior: behavior });
+      } else {
+        target.scrollIntoView({ behavior: behavior, block: "start" });
+      }
       moveFocusToTarget(target);
 
       if (history.replaceState) {
