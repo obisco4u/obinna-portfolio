@@ -4,8 +4,8 @@ A personal branding site for **Ukoha Obinna**, a graphic designer and design lea
 Harcourt, Nigeria. Obinna has been designing since 2017 and currently leads the design department at
 IBrand Africa, working across brand identity, campaigns, motion and product design.
 
-Built as a fast, dependency-free static site with a custom editorial design system, seven real
-Dribbble projects and a two-page résumé.
+Built as a fast, dependency-free static site with a custom editorial design system, ten real
+projects and a two-page résumé.
 
 ![Portfolio preview](assets/og-image.png)
 
@@ -16,10 +16,9 @@ Dribbble projects and a two-page résumé.
 - **Custom art direction** — warm paper palette, oversized Space Grotesk type, Instrument Serif
   accents and a hand-built poster composition.
 - **No build step, no dependencies** — plain HTML, CSS and JavaScript. Deploy anywhere.
-- **Seven real projects** — NotJustEvent, Fly Birdie, REI Opt Outside, Pay with Tether, Truzact,
-  Coders Triangle and SkiipeApp, each linking back to its original Dribbble shot. Every card opens
-  an accessible native `<dialog>` with role, deliverables, tools, a gallery and project video where
-  available.
+- **Ten real projects** — NotJustEvent, Adó Logo Design, FinTech Social Media Flyers,
+  TriQuantum Innovations, Fly Birdie, REI Opt Outside, Pay with Tether, Ahia Africa Branding,
+  Coders Triangle and SkiipeApp, each with its own case-study page under `work/`.
 - **Self-hosted fonts** — Inter, Space Grotesk and Instrument Serif (no third-party requests).
 - **Résumé included** — responsive `cv.html` plus a two-page `assets/obinna-cv.pdf` export.
 - **Designed for conversion** — services, process, availability, direct contact details and a
