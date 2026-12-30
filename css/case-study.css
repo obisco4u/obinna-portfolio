@@ -15,38 +15,104 @@
   padding-top: calc(var(--header-h) + clamp(2.25rem, 5vw, 4.5rem));
 }
 
+/* Bezeled back control: opaque surface and clear outline keep it legible above
+   the content layer, while the leading symbol badge signals direction. */
 .case-back {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+  gap: 0.7rem;
+  min-height: 48px;
+  margin-bottom: clamp(1.6rem, 3vw, 2.5rem);
+  padding: 0.4rem 1.3rem 0.4rem 0.45rem;
+  border: 1px solid rgba(22, 20, 15, 0.48);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.2s var(--ease);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 1px 0 var(--control-inset) inset,
+    var(--shadow-1);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease-spring);
 }
 
-.case-back svg {
-  width: 15px;
-  height: 15px;
+.case-back__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: rgba(231, 84, 42, 0.12);
+  color: var(--orange-deep);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.25s var(--ease-spring);
+}
+
+.case-back__icon svg {
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.25s var(--ease-spring);
+}
+
+:root[data-theme="dark"] .case-back {
+  border-color: rgba(244, 238, 223, 0.38);
+}
+
+:root[data-theme="dark"] .case-back__icon {
+  background: rgba(239, 100, 56, 0.16);
+  color: var(--orange);
 }
 
 .case-back:hover {
-  color: var(--orange-deep);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 var(--control-inset) inset,
+    var(--shadow-2);
 }
 
-.case-back:hover svg {
-  transform: translateX(-3px);
+.case-back:hover .case-back__icon {
+  background: var(--orange);
+  color: var(--on-accent);
+  transform: translateX(-2px);
+}
+
+.case-back:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.case-back:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-color: var(--orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-back,
+  .case-back:hover,
+  .case-back:active,
+  .case-back:hover .case-back__icon {
+    transform: none;
+  }
 }
 
 .case-kicker {
@@ -639,6 +705,20 @@
 
 .case-more__head .kicker {
   margin-bottom: 1rem;
+}
+
+.case-more__head .btn {
+  background: var(--paper);
+  border-color: rgba(22, 20, 15, 0.48);
+}
+
+.case-more__head .btn:hover {
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
+}
+
+:root[data-theme="dark"] .case-more__head .btn {
+  border-color: rgba(244, 238, 223, 0.38);
 }
 
 .case-more h2 {
