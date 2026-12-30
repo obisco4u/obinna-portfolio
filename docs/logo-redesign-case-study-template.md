@@ -166,7 +166,7 @@ the `author` meta tag and JSON-LD.
   you may temporarily use clearly marked dashed placeholder slots (`.ct-slot`) as shown
   below, and replace them with real `.case-media` figures once the renders arrive.
 - There is no separate credits section after Brand Application: client, role, interview,
-  context, tools and Dribbble link already live in the hero meta row. Only the shared
+  context and tools already live in the hero meta row. Only the shared
   `.case-cta` panel and `.case-more` row follow, as on every case study.
 
 Placeholder markup for future unproduced renders (stationery slot shown; not currently used
@@ -214,7 +214,7 @@ without extra JavaScript.
 
 ### CTA and More projects
 
-- Keep the existing CTA panel (including the Dribbble link) and two-card "More projects" row
+- Keep the existing CTA panel and two-card "More projects" row
   unchanged.
 - More-projects thumbnails must use the same intrinsic-ratio rule as case-study images. Do
   not crop covers with `object-fit: cover` inside case-study pages.

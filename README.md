@@ -84,7 +84,7 @@ obinna-portfolio/
 | Portfolio | <https://obisco4u.github.io/obinna-portfolio/> |
 
 The site links to email, phone, `cv.html` and the PDF résumé. No social profiles were supplied, so
-placeholder Behance/Dribbble/Instagram/LinkedIn links were removed rather than pointing at empty
+placeholder Behance/Instagram/LinkedIn links were removed rather than pointing at empty
 homepages. Add real profile URLs to `.socials` in `index.html` and `.footer__nav` when they exist.
 
 ## Keep these in sync
@@ -123,14 +123,12 @@ Then add this to `css/styles.css`:
 
 ### Update the project work
 
-The seven cards in `index.html` and the `projects` object in `js/main.js` mirror the live Dribbble
 portfolio. Each project folder in `assets/work/` contains a `cover.webp`, numbered gallery images and,
 where the shot includes one, `video.mp4` plus `video-poster.webp`.
 
 1. Add the new images and video to `assets/work/<project>/`.
 2. Update the matching card in `index.html` (cover, alt text, title, year, tag).
 3. Update the `projects` object in `js/main.js` with the summary, role, deliverables, tools, media
-   list and Dribbble URL.
 4. Keep covers at a 4:3 crop where possible and videos short, silent and web-sized so the page stays
    fast. Media is loaded on demand inside the dialog.
 
@@ -204,7 +202,6 @@ configure it under **Settings → Pages**.
   and [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), all licensed under the
   SIL Open Font License.
 - All layout, illustrations and project media created by Ukoha Obinna. Project images and videos are
-  sourced from his [Dribbble portfolio](https://dribbble.com/obisco4u) and each dialog links back to
   the original shot.
 
 ## License
